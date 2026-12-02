@@ -1,0 +1,490 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+const SITE_TITLE = "Le test des 3 D | Cap coaching | M²P";
+const SITE_DESCRIPTION = "Le test des 3 D, réservé aux personnes accompagnées en Cap coaching.";
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <meta name="robots" content="noindex, nofollow" />
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; }
+      img { display: block; max-width: 100%; height: auto; }
+      :root {
+        --fond: #F4F1EA;
+        --anthracite: #535861;
+        --sage: #7F9B88;
+        --the: #A8B8A2;
+        --ocre: #C99763;
+        --ocre-h: #b07d45;
+        --blanc: #ffffff;
+      }
+      .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+      h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+      body { font-family: 'Inter', sans-serif; }
+      .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--sage); font-weight: 600; margin-bottom: .5rem; display: block; }
+      .eyebrow-ocre { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--ocre); font-weight: 600; margin-bottom: .5rem; display: block; text-align: center; }
+      .btn-ocre { display: inline-block; align-self: center; background: var(--ocre); color: var(--blanc); padding: .95rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; font-size: .95rem; text-align: center; transition: background .2s; border: none; cursor: pointer; }
+      .btn-ocre:hover { background: var(--ocre-h); color: var(--blanc); }
+      .btn-block { display: block; width: 100%; margin-top: 1rem; }
+      .btn-grand { font-size: 1.05rem; padding: 1.1rem 2.5rem; }
+     .note { font-size: .75rem; color: #9A9590; margin-top: .6rem; text-align: center; }
+
+      .cap-top { background: var(--blanc); padding: 1rem 1.5rem; text-align: center; border-bottom: 1px solid #E8E3D8; }
+      .cap-logo { height: 56px; width: auto; margin: 0 auto; }
+
+      /* HERO */
+      .hero { background: var(--anthracite); color: var(--fond); overflow: hidden; }
+      .hero-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; }
+      .hero-photo-wrap { position: relative; width: 100%; order: -1; }
+     .hero-photo { width: 100%; aspect-ratio: 16/9; object-fit: contain; object-position: center 25%; display: block; background: var(--anthracite); }
+     .hero-texte { padding: 0 1.5rem 3rem; order: 1; text-align: center; display: flex; flex-direction: column; align-items: center; } .hero-texte a.btn-ocre { align-self: center; }
+     .surtitre { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ocre); margin-bottom: .75rem; text-align: center; }
+     .hero h1 { font-size: 2.2rem; font-weight: 700; line-height: 1.12; color: var(--fond); margin-bottom: 1.25rem; text-align: center; font-family: 'Montserrat', sans-serif; }
+      .sous-titre { font-size: 1rem; color: #C9CCC4; margin-bottom: 2rem; font-style: italic; line-height: 1.6; text-align: center; }
+
+      /* DIAGNOSTIC */
+      .diagnostic { background: var(--fond); padding: 5rem 1.5rem; }
+      .diag-h2 { font-size: 1.6rem; color: var(--anthracite); margin-bottom: 2.5rem; line-height: 1.25; font-weight: 700; text-align: center; }
+      .diag-wrap { max-width: 620px; margin: 0 auto; }
+      .diag-progress-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+      .diag-track { flex: 1; height: 6px; background: #DDD9D0; border-radius: 3px; overflow: hidden; }
+      .diag-track div { height: 100%; width: 0; background: var(--ocre); border-radius: 3px; transition: width .4s ease; }
+      .diag-step { font-size: .78rem; color: var(--sage); font-weight: 600; white-space: nowrap; margin: 0; }
+      .diag-question { font-size: 1.2rem; font-weight: 700; color: var(--anthracite); line-height: 1.4; margin-bottom: .4rem; }
+      .diag-consigne { font-size: .9rem; font-style: italic; color: var(--sage); line-height: 1.5; margin: 0 0 1.25rem; }
+
+      /* OPTIONS */
+      .diag-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+      .diag-opt {
+        display: flex; align-items: center; gap: 14px;
+        background: var(--blanc);
+        border: 2px solid #C8C3BA;
+        border-radius: 12px;
+        padding: 14px 18px;
+        cursor: pointer; text-align: left; width: 100%;
+        transition: border-color .18s, background .18s, transform .12s;
+      }
+      .diag-opt:hover { border-color: var(--ocre); background: #FDF0E0; transform: translateX(4px); }
+      .diag-opt.active { border-color: var(--ocre); background: #FDF0E0; }
+      .diag-opt.active .opt-num { background: var(--ocre); color: var(--blanc); }
+      .opt-num {
+        width: 32px; height: 32px; min-width: 32px;
+        border-radius: 50%;
+        background: var(--fond);
+        color: var(--ocre);
+        font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        border: 2px solid var(--ocre);
+        transition: background .18s, color .18s;
+      }
+      .opt-txt { font-size: 1rem; color: var(--anthracite); line-height: 1.4; font-weight: 500; }
+
+      /* BOUTONS DIAGNOSTIC */
+      .diag-nav { display: flex; gap: 10px; align-items: center; }
+      .btn-continuer {
+        flex: 1; background: var(--ocre); color: var(--blanc);
+        border: none; border-radius: 50px;
+        padding: .9rem 1.5rem; font-size: 1rem; font-weight: 600;
+        cursor: pointer; transition: background .2s;
+      }
+      .btn-continuer:hover:not([disabled]) { background: var(--ocre-h); }
+      .btn-continuer[disabled] { background: var(--anthracite); color: var(--ocre); cursor: not-allowed; }
+      .btn-retour {
+        background: transparent; border: 2px solid #C8C3BA;
+        border-radius: 50px; padding: .9rem 1.25rem;
+        font-size: .9rem; color: var(--sage); cursor: pointer;
+      }
+      .btn-retour:hover { border-color: var(--sage); }
+
+      /* RÉSULTAT */
+      .result-card { background: var(--blanc); border: 2px solid var(--ocre); border-radius: 16px; padding: 2rem 1.75rem; margin-bottom: 1.25rem; }
+      .result-tag { display: inline-block; background: var(--ocre); color: var(--blanc); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 4px 12px; border-radius: 50px; margin-bottom: 1rem; }
+      .result-titre { font-size: 1.15rem; font-weight: 700; color: var(--anthracite); line-height: 1.3; margin-bottom: .75rem; }
+      .result-desc { font-size: .95rem; color: #5A5F5B; line-height: 1.75; margin-bottom: 1.25rem; }
+      .result-accroche { font-size: 1.02rem; color: var(--anthracite); line-height: 1.6; margin: 0 0 1.25rem; font-weight: 500; }
+      .result-sec { border-top: 1px solid #E8E3D8; padding-top: 1.1rem; margin-top: 1.1rem; }
+      .result-sec--aide { background: #F1F5F2; border-top: none; border-radius: 12px; padding: 1.1rem 1.25rem; }
+      .result-count { font-size: .9rem; color: var(--ocre-h); font-weight: 700; margin: 0 0 .5rem; }
+      .result-list { margin: 0; padding-left: 1.1rem; color: #5A5F5B; font-size: .95rem; line-height: 1.65; }
+      .result-list li { margin-bottom: .35rem; }
+      .result-list li::marker { color: var(--sage); }
+      .result-list--cout li::marker { color: var(--ocre); }
+      .result-regle { font-size: 1.05rem; font-weight: 700; color: var(--anthracite); font-style: italic; margin: 0 0 .5rem; }
+      .result-sec .result-desc { margin-bottom: 0; }
+      .result-phrase { margin-top: 1.25rem !important; }
+      .diag-teaser { background: var(--blanc); border: 1px dashed var(--ocre); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1rem 0 0; }
+      .result-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--sage); font-weight: 700; margin: 0 0 .5rem; }
+      .result-phrase { border-left: 3px solid var(--ocre); padding-left: 1rem; font-size: .92rem; color: var(--ocre-h); font-style: italic; line-height: 1.6; margin: 0; }
+      .diag-scores { background: var(--blanc); border-radius: 16px; padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+      .scores-titre { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--sage); font-weight: 700; margin: 0 0 1rem; }
+      .score-row { display: grid; grid-template-columns: 6.5rem 1fr 3.2rem; align-items: center; gap: .75rem; margin-bottom: .7rem; }
+      .score-lab { font-weight: 600; color: var(--anthracite); font-size: .95rem; }
+      .score-row--top .score-lab { color: var(--ocre-h); font-weight: 700; }
+      .score-track { height: 10px; background: #E8E3D8; border-radius: 5px; overflow: hidden; }
+      .score-fill { display: block; height: 100%; background: var(--sage); border-radius: 5px; transition: width .6s ease; }
+      .score-row--top .score-fill { background: var(--ocre); }
+      .score-val { text-align: right; font-weight: 700; color: var(--anthracite); font-size: .9rem; }
+      .diag-defs { background: var(--blanc); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 0 0 2rem; color: var(--anthracite); font-size: .95rem; }
+      .diag-note { font-size: .95rem; color: var(--anthracite); line-height: 1.6; margin: 0 0 .5rem; font-weight: 500; }
+      .btn-restart { display: block; width: 100%; background: transparent; border: 2px solid #C8C3BA; border-radius: 50px; padding: .75rem; font-size: .88rem; color: var(--sage); cursor: pointer; margin-top: .75rem; }
+      .btn-restart:hover { border-color: var(--sage); }
+
+      /* RÉSULTATS CLIENTS */
+      .resultats { background: var(--anthracite); padding: 5rem 1.5rem; }
+      .resultats-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: 900px; margin: 2rem auto 0; }
+      .resultat-item { display: flex; align-items: flex-start; gap: 1rem; background: rgba(255,255,255,.06); border-left: 3px solid var(--ocre); border-radius: 0 12px 12px 0; padding: 1.25rem 1.5rem; }
+    .resultat-icone { font-size: 1.5rem; flex-shrink: 0; margin-top: .1rem; color: var(--ocre); }
+      .resultat-texte { font-size: 1rem; color: var(--fond); line-height: 1.5; font-weight: 500; }
+      .resultats h2 { font-size: 1.7rem; color: var(--fond); font-weight: 700; line-height: 1.2; text-align: center; }
+
+      /* MÉTHODE */
+      .methode { background: var(--blanc); padding: 5rem 1.5rem; }
+      .methode-h2 { font-size: 1.7rem; color: var(--anthracite); margin-bottom: 2.5rem; line-height: 1.2; font-weight: 700; }
+      .m2p-trio { display: flex; flex-direction: column; gap: 0; }
+      .m2p-item { padding: 2.5rem 2rem; text-align: center; }
+      .m2p-1 { background: var(--anthracite); }
+      .m2p-2 { background: var(--sage); }
+      .m2p-3 { background: var(--the); }
+      .m2p-num { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.2); color: var(--blanc); font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+      .m2p-item h3 { font-size: 1.15rem; color: var(--blanc); margin-bottom: .5rem; font-weight: 700; }
+      .m2p-item p { font-size: .95rem; color: rgba(255,255,255,.85); line-height: 1.6; margin: 0; }
+      .m2p-arrow { text-align: center; font-size: 1.5rem; color: var(--ocre); padding: .5rem; transform: rotate(90deg); display: block; }
+
+      /* CHIFFRES */
+      .chiffres { background: var(--sage); padding: 5rem 1.5rem; }
+      .chiffres-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; max-width: 800px; margin: 0 auto; }
+      .chiffre-bloc { text-align: center; }
+      .chiffre-n { display: block; font-size: 3rem; font-weight: 700; color: var(--blanc); line-height: 1; margin-bottom: .5rem; }
+      .chiffre-l { display: block; font-size: .82rem; color: rgba(255,255,255,.85); text-transform: uppercase; letter-spacing: .08em; line-height: 1.4; }
+      .chiffres-lien { text-align: center; margin-top: 3rem; }
+      .chiffre-n--mot { font-size: 1.9rem; padding-top: .55rem; }
+      .portes-autre { text-align: center; font-size: .92rem; color: #4a4f4b; margin: 2rem auto 0; max-width: 700px; }
+      .portes-autre a { color: #b07d45; font-weight: 600; }
+      .chiffres-lien a { color: var(--fond); font-size: .9rem; text-decoration: none; border-bottom: 1px solid rgba(244,241,234,.4); padding-bottom: 2px; }
+      .chiffres-lien a:hover { border-color: var(--fond); }
+
+      /* AVIS */
+      .avis-section { background: var(--fond); padding: 4rem 1.5rem; }
+      .avis-card { max-width: 680px; margin: 0 auto; background: var(--blanc); border: 2px solid var(--ocre); border-radius: 16px; padding: 2rem 2rem 1.75rem; }
+      .avis-etoiles { color: var(--ocre); font-size: 1.2rem; margin-bottom: 1rem; letter-spacing: .1em; }
+      .avis-texte { font-size: 1rem; color: var(--anthracite); line-height: 1.75; font-style: italic; margin-bottom: 1.25rem; }
+      .avis-auteur { font-size: .82rem; color: var(--sage); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+
+      /* CTA FINAL */
+      .cta-final { background: var(--fond); padding: 6rem 1.5rem; text-align: center; }
+      .cta-phrase { font-size: 1.3rem; color: var(--anthracite); margin-bottom: 2rem; line-height: 1.6; font-style: italic; }
+
+      /* RESPONSIVE */
+      
+      .h1-ligne { display: block; }
+      .h1-ligne + .h1-ligne { margin-top: .35em; }
+
+      /* DEUX PORTES */
+      .portes { background: var(--fond); padding: 4.5rem 1.5rem; }
+      .portes-h2 { font-size: 1.6rem; color: var(--anthracite); font-weight: 700; line-height: 1.25; text-align: center; margin: 0 auto 2.5rem; max-width: 700px; }
+      .portes-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; max-width: 960px; margin: 0 auto; }
+      .porte { display: flex; flex-direction: column; background: var(--blanc); border-top: 4px solid var(--ocre); padding: 2rem 1.75rem; text-decoration: none; color: var(--anthracite); transition: box-shadow .2s; }
+      .porte--orga { border-top-color: var(--sage); }
+      .porte:hover, .porte:focus-visible { box-shadow: 0 6px 24px rgba(83,88,97,.14); }
+      .porte:focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; }
+      .porte-pour { font-size: .85rem; color: var(--sage); font-weight: 600; margin-bottom: .5rem; }
+      .porte h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; margin-bottom: .75rem; color: var(--anthracite); }
+      .porte p { font-size: .95rem; line-height: 1.65; color: #4a4f4b; margin-bottom: 1.25rem; }
+      .porte-lien { margin-top: auto; font-weight: 600; color: var(--ocre-h); font-size: .95rem; }
+
+      /* LE SAS */
+      .sas { background: var(--blanc); padding: 5rem 1.5rem; }
+      .sas-h2 { font-size: 1.7rem; color: var(--anthracite); font-weight: 700; line-height: 1.25; margin-bottom: 1rem; max-width: 720px; }
+      .sas-intro { font-size: 1rem; color: #4a4f4b; line-height: 1.7; max-width: 680px; margin-bottom: 3rem; }
+      .sas-frise { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; counter-reset: sas; }
+      .sas-etape { position: relative; padding: 0 0 2rem 3.25rem; counter-increment: sas; }
+      .sas-etape::before { content: counter(sas); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ocre); color: var(--blanc); font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; }
+      .sas-etape::after { content: ""; position: absolute; left: 1.1rem; top: 2.5rem; bottom: .25rem; width: 2px; background: #E4DED2; }
+      .sas-etape:last-child::after { display: none; }
+      .sas-etape:last-child::before { background: var(--sage); }
+      .sas-etape h3 { font-size: 1.05rem; font-weight: 700; color: var(--anthracite); margin: .3rem 0 .4rem; }
+      .sas-etape p { font-size: .93rem; color: #4a4f4b; line-height: 1.65; margin: 0; }
+
+      @media (min-width: 860px) {
+        .portes-grid { grid-template-columns: 1fr 1fr; }
+        .sas-frise { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .sas-etape { padding: 3.25rem 0 0 0; }
+        .sas-etape::after { left: 2.75rem; right: -1.25rem; top: 1.1rem; bottom: auto; width: auto; height: 2px; }
+        .m2p-trio { flex-direction: row; }
+        .m2p-item { flex: 1; }
+        .m2p-arrow { transform: none; align-self: center; }
+      }
+
+      @media (min-width: 860px) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 580px;
+  }
+  .hero-texte {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 3rem 4rem 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    order: 0;
+  }
+  .hero-photo-wrap { width: 300px; flex-shrink: 0; overflow: hidden; position: relative; order: 1; }
+  .hero-photo { width: 100%; height: 100%; aspect-ratio: unset; object-fit: cover; object-position: center 12%; display: block; }
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <header class="cap-top"><img src="/logo.png" alt="M²P Coaching & Développement" class="cap-logo" /></header>
+    <main>
+
+      <!-- DIAGNOSTIC -->
+      <section class="diagnostic" id="test-3d" style="padding-top: 3rem;">
+        <div class="container">
+          <p class="eyebrow-ocre">Le test des 3 D · Cap coaching</p>
+          <h2 class="diag-h2">Défendre, déléguer, déplaire : lequel est bloqué chez vous ?<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">7 questions, une minute.</span></h2>
+          <div class="diag-wrap">
+            <ul class="def-liste diag-defs"><li><span class="def-terme">Défendre</span> : vos idées, vos décisions et vos limites, face à votre direction, face à votre équipe, et face à vous-même.</li><li><span class="def-terme">Déléguer</span> : confier au lieu de faire vous-même, en posant clairement vos attentes et vos objectifs. Vous transmettez votre expertise, vous faites confiance, et votre équipe gagne en autonomie et en compétence.</li><li><span class="def-terme">Déplaire</span> : dire un refus, recadrer, porter une décision impopulaire. Ce n'est pas être désagréable : c'est accepter de ne pas faire plaisir, pour faire ce qui est juste.</li></ul>
+            <div class="diag-progress-row">
+              <div class="diag-track"><div id="diag-bar"></div></div>
+              <p id="diag-num" class="diag-step"></p>
+            </div>
+            <p id="diag-question" class="diag-question"></p>
+            <p id="diag-consigne" class="diag-consigne">Choisissez la réponse qui vous ressemble le plus : ce que vous faites vraiment, pas ce que vous aimeriez faire.</p>
+            <div id="diag-options" class="diag-options"></div>
+            <div class="diag-nav" id="diag-nav">
+              <button id="diag-back" class="btn-retour" onclick="diagBack()" style="display:none">Retour</button>
+              <button id="diag-next" class="btn-continuer" onclick="diagNext()" disabled>Continuer</button>
+            </div>
+            <div id="diag-result" style="display:none">
+              <div id="diag-scores" class="diag-scores"></div>
+              <div id="diag-cards"></div>
+              <div class="diag-teaser">
+                <p class="result-label">La suite</p>
+                <p class="diag-note" style="margin:0">Je reprends ce résultat avec vous. La lecture détaillée de votre D principal figurera dans votre compte rendu.</p>
+              </div>
+              <button class="btn-restart" onclick="diagRestart()">Recommencer</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+
+    </main>
+    
+  </body>
+</html>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var Q = [
+    { q: "En comité de direction, un objectif est fixé à votre service. Vous le jugez trop ambitieux pour vos moyens :", opts: [
+      { t: "Je m'aligne : le comité a ses raisons, je trouverai comment faire.", s: [5, 0, 0] },
+      { t: "Je l'accepte, et je prévois d'en prendre une partie moi-même.", s: [0, 5, 0] },
+      { t: "Je l'accepte, et je prépare une annonce qui ménage l'équipe.", s: [0, 0, 5] }
+    ]},
+    { q: "Une personne de votre équipe vous demande de changer son planning. La décision vous revient :", opts: [
+      { t: "Je retiens sa proposition plutôt que la mienne : elle connaît mieux son quotidien.", s: [5, 0, 0] },
+      { t: "Je cherche moi-même la meilleure solution de planning.", s: [0, 5, 0] },
+      { t: "J'accepte : garder une bonne entente dans l'équipe compte beaucoup pour moi.", s: [0, 0, 5] }
+    ]},
+    { q: "Votre N+1 vous transmet un dossier urgent, à rendre vendredi :", opts: [
+      { t: "Je m'engage sur le délai : c'est ce qu'on attend de moi.", s: [5, 0, 0] },
+      { t: "Je m'en charge : le temps de l'expliquer, ce serait déjà fait.", s: [0, 5, 0] },
+      { t: "Je le confie à l'équipe en restant souple sur le délai, pour ne mettre personne sous pression.", s: [0, 0, 5] }
+    ]},
+    { q: "Depuis trois semaines, une personne de votre équipe rend ses travaux en retard :", opts: [
+      { t: "Je ne dis rien pour l'instant : je veux être sûr d'avoir tous les éléments.", s: [5, 0, 0] },
+      { t: "Je reprends une partie de ses dossiers pour tenir les délais.", s: [0, 5, 0] },
+      { t: "J'attends le bon moment pour en parler, sans la brusquer.", s: [0, 0, 5] }
+    ]},
+    { q: "Un projet transverse est lancé et votre service doit y contribuer :", opts: [
+      { t: "Je dis oui sans attendre : c'est un projet important pour l'entreprise.", s: [5, 0, 0] },
+      { t: "Je le prends en main moi-même : c'est plus sûr pour la qualité du résultat.", s: [0, 5, 0] },
+      { t: "Je le présente à l'équipe comme une belle opportunité, sans trop insister sur l'effort demandé.", s: [0, 0, 5] }
+    ]},
+    { q: "À votre entretien annuel, ce que votre N+1 vous encourage à développer :", opts: [
+      { t: "« Prends plus de place en comité et fais entendre tes positions. »", s: [5, 0, 0] },
+      { t: "« Sors de l'opérationnel et fais grandir ton équipe en compétence. »", s: [0, 5, 0] },
+      { t: "« Ose trancher, même quand la décision ne plaît pas. »", s: [0, 0, 5] }
+    ]},
+    { q: "Le dimanche soir, ce qui vous revient le plus souvent en tête :", opts: [
+      { t: "Un désaccord que j'ai gardé pour moi en réunion.", s: [5, 0, 0] },
+      { t: "Des dossiers que j'aurais pu confier à mon équipe, et que j'ai traités moi-même.", s: [0, 5, 0] },
+      { t: "Une conversation délicate que je n'ai pas encore eue.", s: [0, 0, 5] }
+    ]}
+  ];
+  var P = [
+    {
+      "tag": "Défendre",
+      "titre": "Vous cédez du terrain.",
+      "accroche": "Vous portez les sujets des autres avec force. Les vôtres, vous les laissez passer.",
+      "miroir": [
+        "Face à un objectif trop ambitieux, vous vous alignez en vous disant que vous trouverez comment faire.",
+        "Pour le planning, vous retenez sa proposition plutôt que la vôtre.",
+        "Vous vous engagez sur le délai, parce que c'est ce qu'on attend de vous.",
+        "Face à des retards répétés, vous attendez d'avoir tous les éléments avant de parler.",
+        "Vous dites oui au projet transverse sans attendre, parce qu'il compte pour l'entreprise.",
+        "Votre N+1 vous encourage à prendre plus de place en comité.",
+        "Le dimanche soir, vous repensez à un désaccord gardé pour vous."
+      ],
+      "regle": "« Je prends la parole quand je suis sûr d'avoir raison. »",
+      "regleTxt": "Cette règle vous a construit : elle fait de vous quelqu'un de fiable et de mesuré. Aujourd'hui, elle vous fait arriver trop tard dans les décisions qui comptent.",
+      "cout": [
+        "En comité, vos idées passent après celles des autres.",
+        "Votre charge augmente, sans les moyens qui vont avec.",
+        "Vos soirées et vos priorités servent de variable d'ajustement."
+      ],
+      "aide": "Nous repérons ensemble le moment précis où vous cédez, et la règle qui s'active à ce moment-là. Vous préparez une prise de position sur un sujet réel, puis vous la portez. Séance après séance, vous prenez votre place en comité, vous défendez vos positions et votre leadership s'affirme.",
+      "phrase": "Défendre, c'est aussi tenir pour vous ce que vous tenez pour les autres."
+    },
+    {
+      "tag": "Déléguer",
+      "titre": "Vous faites à la place.",
+      "accroche": "Vous êtes le recours de votre équipe. C'est précisément ce qui vous enferme.",
+      "miroir": [
+        "Face à un objectif trop ambitieux, vous prévoyez d'en prendre une partie vous-même.",
+        "Pour le planning, vous cherchez vous-même la solution.",
+        "Vous prenez le dossier urgent vous-même, pour aller plus vite.",
+        "Face à des retards répétés, vous reprenez une partie des dossiers.",
+        "Vous prenez le projet transverse en main vous-même, pour la qualité du résultat.",
+        "Votre N+1 vous encourage à sortir de l'opérationnel.",
+        "Le dimanche soir, vous repensez aux dossiers que vous auriez pu confier."
+      ],
+      "regle": "« Si je le fais moi-même, c'est bien fait. »",
+      "regleTxt": "Cette règle a fait votre réputation : vous êtes l'expert sur qui l'on compte. Aujourd'hui, elle vous garde dans l'opérationnel et freine la progression de votre équipe.",
+      "cout": [
+        "Vos journées se remplissent de dossiers qui ne sont plus à votre niveau.",
+        "Votre équipe attend vos décisions, au lieu de proposer.",
+        "Le temps pour manager, prendre du recul et anticiper disparaît."
+      ],
+      "aide": "Nous identifions ensemble ce qui vous retient au moment de confier. Vous choisissez un dossier réel et vous le déléguez autrement, avec un cadre clair. Séance après séance, vous sortez de l'opérationnel, votre équipe gagne en autonomie et vous retrouvez votre rôle de manager.",
+      "phrase": "Lâcher un dossier, ce n'est pas lâcher votre équipe."
+    },
+    {
+      "tag": "Déplaire",
+      "titre": "Vous adoucissez.",
+      "accroche": "Vous tenez à la relation. Pour la protéger, vous retardez les moments qui comptent.",
+      "miroir": [
+        "Face à un objectif trop ambitieux, vous préparez une annonce qui ménage l'équipe.",
+        "Pour le planning, vous acceptez pour préserver la bonne entente.",
+        "Vous restez souple sur le délai, pour ne mettre personne sous pression.",
+        "Face à des retards répétés, vous attendez le bon moment pour en parler.",
+        "Vous présentez la charge en plus sans trop insister sur l'effort.",
+        "Votre N+1 vous encourage à oser trancher.",
+        "Le dimanche soir, vous repensez à une conversation délicate pas encore eue."
+      ],
+      "regle": "« Si je dis non, j'abîme la relation. »",
+      "regleTxt": "Cette règle fait de vous un manager à l'écoute, apprécié de son équipe. Aujourd'hui, elle laisse les problèmes grossir et use la relation qu'elle veut protéger.",
+      "cout": [
+        "Les sujets difficiles s'accumulent et pèsent sur tout le service.",
+        "Les personnes fiables portent la charge des autres.",
+        "Votre parole perd du poids, faute de décisions tranchées."
+      ],
+      "aide": "Nous mettons au jour la règle qui vous pousse à adoucir. Vous préparez la conversation que vous repoussez, mot à mot, puis vous la menez. Séance après séance, vous gagnez en fermeté, vous tranchez plus vite et votre équipe sait où elle va.",
+      "phrase": "Agir n'abîme pas la relation. C'est ne pas agir qui l'use."
+    }
+  ];
+  var cur=0, sc=[0,0,0], ans=[-1,-1,-1,-1,-1,-1,-1], ordre=[];
+  function melange(t) { for (var k = t.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = t[k]; t[k] = t[j]; t[j] = x; } return t; }
+
+  function el(id){ return document.getElementById(id); }
+  function render() {
+    var q = Q[cur];
+    el('diag-num').textContent = 'Question '+(cur+1)+' sur '+Q.length;
+    el('diag-question').textContent = q.q;
+    el('diag-bar').style.width = (cur/Q.length*100)+'%';
+    var box = el('diag-options');
+    box.innerHTML = '';
+    if (!ordre[cur]) { ordre[cur] = melange(q.opts.map(function(_, k) { return k; })); }
+    ordre[cur].forEach(function(i, pos) {
+      var o = q.opts[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.k = i;
+      btn.className = 'diag-opt' + (ans[cur]===i ? ' active' : '');
+      var n = document.createElement('span'); n.className = 'opt-num'; n.textContent = pos+1;
+      var t = document.createElement('span'); t.className = 'opt-txt'; t.textContent = o.t;
+      btn.appendChild(n); btn.appendChild(t);
+      btn.onclick = function() { pick(i); };
+      box.appendChild(btn);
+    });
+    var next = el('diag-next');
+    next.disabled = ans[cur] < 0;
+    next.textContent = cur === Q.length-1 ? 'Voir le résultat' : 'Continuer';
+    el('diag-back').style.display = cur > 0 ? 'inline-block' : 'none';
+    el('diag-result').style.display = 'none';
+    box.style.display = 'flex';
+    el('diag-nav').style.display = 'flex';
+    el('diag-question').style.display = 'block'; el('diag-consigne').style.display = 'block';
+    el('diag-num').style.display = 'block';
+    el('diag-bar').parentElement.parentElement.style.display = 'flex';
+  }
+  function pick(i) {
+    ans[cur] = i;
+    document.querySelectorAll('.diag-opt').forEach(function(b, idx) { b.classList.toggle('active', Number(b.dataset.k) === i); });
+    el('diag-next').disabled = false;
+  }
+  window.diagNext = function() {
+    if (ans[cur] < 0) return;
+    Q[cur].opts[ans[cur]].s.forEach(function(v, i) { sc[i] += v; });
+    if (cur < Q.length-1) { cur++; render(); } else { showResult(); }
+  };
+  window.diagBack = function() {
+    if (cur === 0) return;
+    Q[cur-1].opts[ans[cur-1]].s.forEach(function(v, i) { sc[i] -= v; });
+    cur--; render();
+  };
+  window.diagRestart = function() { cur=0; sc=[0,0,0]; ans=[-1,-1,-1,-1,-1,-1,-1]; ordre=[]; render(); };
+  function showResult() {
+    el('diag-bar').style.width = '100%';
+    var total = sc.reduce(function(x, y) { return x + y; }, 0) || 1;
+    var max = Math.max.apply(null, sc);
+    var box = el('diag-scores'); box.innerHTML = '';
+    var titre = document.createElement('p'); titre.className = 'scores-titre'; titre.textContent = 'Vos 3 D';
+    box.appendChild(titre);
+    P.forEach(function(p, i) {
+      var pct = Math.round(sc[i] / total * 100);
+      var row = document.createElement('div'); row.className = 'score-row' + (sc[i] === max ? ' score-row--top' : '');
+      var lab = document.createElement('span'); lab.className = 'score-lab'; lab.textContent = p.tag;
+      var tr = document.createElement('span'); tr.className = 'score-track';
+      var fill = document.createElement('span'); fill.className = 'score-fill'; fill.style.width = pct + '%';
+      tr.appendChild(fill);
+      var val = document.createElement('span'); val.className = 'score-val'; val.textContent = pct + ' %';
+      row.appendChild(lab); row.appendChild(tr); row.appendChild(val); box.appendChild(row);
+    });
+    var cards = el('diag-cards'); cards.innerHTML = '';
+    var mk = function(tag, cls, txt, parent) { var e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; parent.appendChild(e); return e; };
+    P.forEach(function(p, i) {
+      if (sc[i] !== max) return;
+      var c = mk('div', 'result-card', '', cards);
+      mk('span', 'result-tag', p.tag, c);
+      mk('p', 'result-titre', p.titre, c);
+      mk('p', 'result-accroche', p.accroche, c);
+      var vus = []; ans.forEach(function(k, q) { if (k === i) vus.push(p.miroir[q]); });
+      var s1 = mk('div', 'result-sec', '', c);
+      mk('p', 'result-label', 'Ce que vos réponses montrent', s1);
+      mk('p', 'result-count', vus.length + ' réponse' + (vus.length > 1 ? 's' : '') + ' sur ' + Q.length + ' vont dans ce sens.', s1);
+      var ul = mk('ul', 'result-list', '', s1); vus.forEach(function(t) { mk('li', '', t, ul); });
+      mk('p', 'result-phrase', p.phrase, c);
+    });
+    el('diag-options').style.display = 'none';
+    el('diag-nav').style.display = 'none';
+    el('diag-question').style.display = 'none'; el('diag-consigne').style.display = 'none';
+    el('diag-num').style.display = 'none';
+    el('diag-bar').parentElement.parentElement.style.display = 'none';
+    el('diag-result').style.display = 'block';
+  }
+  render();
+});
+</script>
