@@ -130,6 +130,14 @@ const SITE_DESCRIPTION = "Le test des 3 D, réservé aux personnes accompagnées
       .score-val { text-align: right; font-weight: 700; color: var(--anthracite); font-size: .9rem; }
       .diag-defs { background: var(--blanc); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 0 0 2rem; color: var(--anthracite); font-size: .95rem; }
       .diag-note { font-size: .95rem; color: var(--anthracite); line-height: 1.6; margin: 0 0 .5rem; font-weight: 500; }
+      .cap-envoi { background: var(--blanc); border: 1px dashed var(--ocre); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 1.25rem 0 0; }
+      .cap-envoi-txt { font-size: .95rem; color: var(--anthracite); line-height: 1.6; margin: 0; }
+      .cap-ok { font-size: .95rem; color: var(--sage); font-weight: 700; margin: 1rem 0 0; text-align: center; }
+      .btn-retour-espace { display: block; width: 100%; background: var(--sage); color: var(--blanc); border: none; border-radius: 50px; padding: .9rem; font-size: .95rem; font-weight: 600; cursor: pointer; margin-top: 1rem; }
+      .btn-retour-espace:hover { background: #6a8573; }
+      .result-autres { background: var(--blanc); border-radius: 16px; padding: 1.25rem 1.5rem; margin: 0 0 1.25rem; }
+      .result-autres p { font-size: .95rem; color: #5A5F5B; line-height: 1.6; margin: 0 0 .6rem; }
+      .result-autres p:last-child { margin-bottom: 0; }
       .btn-restart { display: block; width: 100%; background: transparent; border: 2px solid #C8C3BA; border-radius: 50px; padding: .75rem; font-size: .88rem; color: var(--sage); cursor: pointer; margin-top: .75rem; }
       .btn-restart:hover { border-color: var(--sage); }
 
@@ -268,10 +276,15 @@ const SITE_DESCRIPTION = "Le test des 3 D, réservé aux personnes accompagnées
             <div id="diag-result" style="display:none">
               <div id="diag-scores" class="diag-scores"></div>
               <div id="diag-cards"></div>
-              <div class="diag-teaser">
-                <p class="result-label">La suite</p>
-                <p class="diag-note" style="margin:0">Je reprends ce résultat avec vous. La lecture détaillée de votre D principal figurera dans votre compte rendu.</p>
+              <p id="diag-note" class="diag-note"></p>
+              <div class="cap-envoi" id="cap-envoi">
+                <p class="result-label">Dernière étape</p>
+                <p class="cap-envoi-txt">Envoyez votre résultat à David. Il s'en sert pour votre compte rendu détaillé, avec la lecture complète de votre D principal et votre premier essai. Il n'est envoyé qu'à lui, et vous ne recevrez aucun e-mail.</p>
+                <button type="button" id="cap-envoyer" class="btn-ocre btn-block">Envoyer mon résultat à David</button>
+                <p id="cap-ok" class="cap-ok" style="display:none">Merci, votre résultat est bien arrivé chez David.</p>
               </div>
+              <button type="button" id="cap-retour" class="btn-retour-espace">Revenir à mon espace</button>
+              <p id="cap-retour-aide" class="note" style="display:none">Vous pouvez fermer cet onglet : votre espace est resté ouvert dans l'onglet précédent.</p>
               <button class="btn-restart" onclick="diagRestart()">Recommencer</button>
             </div>
           </div>
@@ -476,8 +489,44 @@ document.addEventListener('DOMContentLoaded', function() {
       mk('p', 'result-label', 'Ce que vos réponses montrent', s1);
       mk('p', 'result-count', vus.length + ' réponse' + (vus.length > 1 ? 's' : '') + ' sur ' + Q.length + ' vont dans ce sens.', s1);
       var ul = mk('ul', 'result-list', '', s1); vus.forEach(function(t) { mk('li', '', t, ul); });
+      var s2 = mk('div', 'result-sec', '', c);
+      mk('p', 'result-label', 'La règle qui joue en coulisse', s2);
+      mk('p', 'result-regle', p.regle, s2);
+      mk('p', 'result-desc', p.regleTxt, s2);
+      var s3 = mk('div', 'result-sec', '', c);
+      mk('p', 'result-label', 'Ce que cela vous coûte aujourd\u2019hui', s3);
+      var ul3 = mk('ul', 'result-list result-list--cout', '', s3); p.cout.forEach(function(t) { mk('li', '', t, ul3); });
+      var s4 = mk('div', 'result-sec result-sec--aide', '', c);
+      mk('p', 'result-label', 'Ce que le coaching change', s4);
+      mk('p', 'result-desc', p.aide, s4);
       mk('p', 'result-phrase', p.phrase, c);
     });
+    var autres = P.map(function(p, i) { return i; }).filter(function(i) { return sc[i] !== max && sc[i] > 0; });
+    if (autres.length) {
+      var a = mk('div', 'result-autres', '', cards);
+      mk('p', 'result-label', 'Vos autres D', a);
+      autres.forEach(function(i) {
+        var pct = Math.round(sc[i] / total * 100);
+        var e = document.createElement('p');
+        var b = document.createElement('strong'); b.textContent = P[i].tag + ' (' + pct + ' %) : ';
+        e.appendChild(b); e.appendChild(document.createTextNode(P[i].accroche)); a.appendChild(e);
+      });
+    }
+    var concernes = sc.filter(function(v) { return v / total >= 0.3; }).length;
+    el('diag-note').textContent = concernes > 1
+      ? "Plusieurs D ressortent : le réglage joue sur l'ensemble de votre rôle, pas sur une seule situation."
+      : "Un D ressort nettement : c'est dans ce type de situation que le réglage vous freine le plus.";
+    var egaux = []; sc.forEach(function(v, i) { if (v === max) egaux.push(i); });
+    var d = new Date(); var dd = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+    var pcts = P.map(function(p, i) { return Math.round(sc[i] / total * 100); });
+    var lignes = ['TEST DES 3 D · ' + dd,
+      'Scores : Défendre ' + pcts[0] + ' % · Déléguer ' + pcts[1] + ' % · Déplaire ' + pcts[2] + ' %',
+      'D principal : ' + egaux.map(function(i) { return P[i].tag; }).join(' et ') + ' (' + egaux.map(function(i) { return ans.filter(function(k) { return k === i; }).length; }).join(' et ') + ' réponses sur ' + Q.length + ')',
+      'Profil : ' + (concernes > 1 ? 'plusieurs D ressortent' : 'un D ressort nettement'),
+      'Réponses :'];
+    ans.forEach(function(k, q) { lignes.push('Q' + (q + 1) + ' [' + P[k].tag + '] ' + Q[q].q + ' > ' + Q[q].opts[k].t); });
+    window.capResultat = { d_principal: egaux.map(function(i) { return P[i].tag; }).join(' et '), defendre: String(pcts[0]), deleguer: String(pcts[1]), deplaire: String(pcts[2]), resultat: lignes.join('\n') };
+    el('cap-envoyer').style.display = 'block'; el('cap-ok').style.display = 'none';
     el('diag-options').style.display = 'none';
     el('diag-nav').style.display = 'none';
     el('diag-question').style.display = 'none'; el('diag-consigne').style.display = 'none';
@@ -485,6 +534,28 @@ document.addEventListener('DOMContentLoaded', function() {
     el('diag-bar').parentElement.parentElement.style.display = 'none';
     el('diag-result').style.display = 'block';
   }
+  el('cap-envoyer').onclick = function() {
+    var r = window.capResultat; if (!r) return;
+    var ouvrir = function() {
+      window.Tally.openPopup('5X1dWP', { layout: 'modal', width: 520, hiddenFields: r, onSubmit: function() {
+        el('cap-envoyer').style.display = 'none'; el('cap-ok').style.display = 'block';
+      } });
+    };
+    if (window.Tally) { ouvrir(); return; }
+    var sc2 = document.createElement('script'); sc2.src = 'https://tally.so/widgets/embed.js'; sc2.onload = ouvrir;
+    sc2.onerror = function() { window.open('https://tally.so/r/5X1dWP?' + new URLSearchParams(r).toString(), '_blank'); };
+    document.head.appendChild(sc2);
+  };
+  el('cap-retour').onclick = function() {
+    var retour = new URLSearchParams(location.search).get('retour');
+    if (retour) {
+      try { var u = new URL(retour); if (/(^|\.)(thecoachpilot\.com|m2p-coaching\.fr)$/.test(u.hostname) && u.protocol === 'https:') { location.href = u.href; return; } } catch (e) {}
+    }
+    window.close();
+    setTimeout(function() {
+      if (history.length > 1) { history.back(); } else { el('cap-retour-aide').style.display = 'block'; }
+    }, 300);
+  };
   render();
 });
 </script>
