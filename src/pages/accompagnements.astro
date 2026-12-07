@@ -2,8 +2,8 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-const SITE_TITLE = "Déclic et Ancrage : coaching de leadership pour managers | M²P";
-const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 100 € TTC) : trouver le réglage caché qui bloque vos 3 D, et le faire tenir. Coach certifié, Montpellier et visio.";
+const SITE_TITLE = "Échéance, Déclic et Ancrage : coaching de leadership pour managers | M²P";
+const SITE_DESCRIPTION = "Échéance (1 mois, 590 € TTC), Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 100 € TTC) : trouver le réglage caché qui bloque vos 3 D, et le faire tenir. Coach certifié, Montpellier et visio.";
 ---
 <!doctype html>
 <html lang="fr">
@@ -27,9 +27,18 @@ const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 
 
       <section class="part-forfaits">
         <div class="part-container">
-          <h2>Deux formules, une même méthode.</h2>
-          <p class="part-section-intro">Déclic travaille une situation qui bloque. Ancrage travaille tout le rôle, des deux côtés, pour que les changements tiennent dans la durée. Le choix se fait ensemble, lors du premier échange.</p>
+          <h2>Trois formules, une même méthode.</h2>
+          <p class="part-section-intro">Échéance prépare un moment daté. Déclic travaille une situation qui bloque. Ancrage travaille tout le rôle, des deux côtés, pour que les changements tiennent dans la durée. Le choix se fait ensemble, lors du premier échange.</p>
           <div class="part-grid">
+            <div class="part-forfait">
+              <p class="part-forfait-nom">Échéance</p>
+              <p class="part-forfait-sous">1 mois</p>
+              <p class="part-forfait-cible">Une date approche : un entretien annuel, un recadrage, une décision à défendre. Vous y allez préparé, et vous le faites.</p>
+              <p class="part-forfait-prix">590 € TTC</p>
+              <p class="part-forfait-detail">Forfait · déduit si vous poursuivez avec Déclic ou Ancrage dans les 30 jours</p>
+              <p class="part-forfait-detail">Financé par l'entreprise : 990 € HT</p>
+              <p class="part-forfait-orga">Pour l'organisation : un moment clé préparé, et un acte posé.</p>
+            </div>
             <div class="part-forfait">
               <p class="part-forfait-nom">Déclic</p>
               <p class="part-forfait-sous">4 mois</p>
@@ -45,13 +54,16 @@ const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 
               <p class="part-forfait-cible">Tout le rôle, face à votre direction comme face à votre équipe. Les changements prennent racine et tiennent quand la pression monte, pour que les vieilles habitudes ne reprennent pas la main.</p>
               <p class="part-forfait-prix">2 100 € TTC</p>
               <p class="part-forfait-detail">Forfait tout compris · en 1 ou 3 fois sans frais, ou 6 mensualités</p>
-              <p class="part-forfait-detail">Financé par l'entreprise : 3 300 € HT</p>
+              <p class="part-forfait-detail">Financé par l'entreprise : 3 500 € HT</p>
               <p class="part-forfait-orga">Pour l'organisation : un manager sur qui s'appuyer, durablement.</p>
             </div>
           </div>
-          <p class="part-modalites part-lien-m2p"><strong>Inclus dans les deux formules :</strong> les séances individuelles, la plateforme de suivi (journal d'essais, outils entre les séances), une réponse écrite sous 48 heures ouvrées entre les séances, le bilan que vous présentez. Les séances non utilisées restent disponibles six mois après la fin.</p>
+          <p class="part-modalites part-lien-m2p"><strong>Inclus dans Déclic et Ancrage :</strong> les séances individuelles, la plateforme de suivi (journal d'essais, outils entre les séances), une réponse écrite sous 48 heures ouvrées entre les séances, le bilan que vous présentez. Les séances non utilisées restent disponibles six mois après la fin.</p>
+          <p class="part-modalites"><strong>Bonus :</strong> le kit « Arrivez avec vos preuves » pour votre entretien annuel, le joker (une séance courte avant une échéance importante), le parrainage. Pour Ancrage en achat direct : le filet, six mois d'accès à votre parcours après la fin.</p>
+          <p class="part-modalites"><strong>Vous ne payez jamais deux fois le même travail :</strong> Échéance est déduite si vous poursuivez dans les 30 jours. De Déclic à Ancrage, vous réglez seulement la différence.</p>
           <p class="part-modalites"><strong>Garantie :</strong> le réglage n'a pas tenu ? On continue. Deux séances offertes, si le bilan le justifie.</p>
           <p class="part-modalites">Séances de 45 à 60 minutes, en moyenne deux par mois · Visio France entière ou présentiel Occitanie</p>
+          <p style="text-align:center;margin-top:2rem"><a href="https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching" target="_blank" rel="noopener" class="part-cta">Trouver ma formule en 30 minutes</a></p>
         </div>
       </section>
 
@@ -89,6 +101,10 @@ const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 
           <p class="part-section-intro">Le premier échange sert à repérer le D qui bloque et l'étendue du travail. Deux repères pour vous y préparer. Nous confirmons ensemble la formule adaptée.</p>
           <div class="part-cadre-grid">
             <div class="part-cadre-item">
+              <h3>Une date approche</h3>
+              <p>Un entretien annuel, un recadrage, une décision à défendre dans les semaines qui viennent : c'est souvent Échéance.</p>
+            </div>
+            <div class="part-cadre-item">
               <h3>Une situation bloque</h3>
               <p>Un D précis ne répond pas, sur une situation que vous savez nommer : c'est souvent Déclic.</p>
             </div>
@@ -104,16 +120,16 @@ const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 
         <div class="part-container">
           <h2 class="part-section-h2">Financé par vous ou par votre organisation.</h2>
           <div class="part-duo">
-            <a href="/prise-de-poste" class="part-duo-item">
+            <a href="/managers" class="part-duo-item">
               <p class="part-duo-pour">Pour le manager</p>
               <h3>Vous financez vous-même</h3>
-              <p>Déclic 1 400 € TTC, Ancrage 2 100 € TTC. Règlement en 1 ou 3 fois sans frais, ou 6 mensualités pour Ancrage. Vous pouvez aussi proposer la démarche à votre employeur : je vous aide à la présenter.</p>
+              <p>Échéance 590 € TTC, Déclic 1 400 € TTC, Ancrage 2 100 € TTC. Règlement en 1 ou 3 fois sans frais, ou 6 mensualités pour Ancrage. Vous pouvez aussi proposer la démarche à votre employeur : je vous aide à la présenter.</p>
               <span class="part-duo-lien">Passer un cap</span>
             </a>
             <a href="/organisations" class="part-duo-item part-duo-item--sage">
               <p class="part-duo-pour">Pour les RH et les dirigeants</p>
               <h3>Votre organisation finance</h3>
-              <p>Un lancement à trois pose les objectifs et le cadre, un bilan à trois clôt l'accompagnement. L'organisation connaît les objectifs, jamais le contenu des séances. Déclic 2 400 € HT, Ancrage 3 300 € HT, réglés en trois temps (40 %, 30 %, 30 %).</p>
+              <p>Un lancement à trois pose les objectifs et le cadre, un bilan à trois clôt l'accompagnement. L'organisation connaît les objectifs, jamais le contenu des séances. Échéance 990 € HT, Déclic 2 400 € HT, Ancrage 3 500 € HT, réglés en trois temps (50 %, 30 %, 20 %).</p>
               <span class="part-duo-lien">Accompagner un manager</span>
             </a>
           </div>
@@ -122,6 +138,25 @@ const SITE_DESCRIPTION = "Déclic (4 mois, 1 400 € TTC) et Ancrage (6 mois, 2 
 
       
 
+
+      <section class="part-blanc" aria-labelledby="temoignages-titre">
+        <div class="part-container">
+          <h2 id="temoignages-titre" class="part-section-h2">Ce qu'en disent les personnes accompagnées.</h2>
+          <div class="part-duo">
+            <div class="part-duo-item">
+              <p style="color:#C99763;letter-spacing:.15em;margin:0 0 .6rem" aria-label="5 étoiles sur 5">★★★★★</p>
+              <p style="font-style:italic">« Mon accompagnement avec M. Delord a été de qualité. Cela m'a permis de comprendre quelles étaient mes forces et comment les mettre en pratique dans mon quotidien. Les séances ont toujours été faites avec une grande implication. Je recommande vivement. »</p>
+              <p class="part-duo-pour" style="margin-top:1rem">Clément, accompagné pendant ma formation de coach</p>
+            </div>
+            <div class="part-duo-item part-duo-item--sage">
+              <p style="color:#C99763;letter-spacing:.15em;margin:0 0 .6rem" aria-label="5 étoiles sur 5">★★★★★</p>
+              <p style="font-style:italic">« Très bonne expérience de coaching bienveillant qui m a permise d' y voir plus clair dans mon projet professionnel. J'ai pris conscience de mes forces et élaboré sereinement les étapes afin d'atteindre mes objectifs. »</p>
+              <p class="part-duo-pour" style="margin-top:1rem">Marion, avis Google, septembre 2026</p>
+            </div>
+          </div>
+          <p style="text-align:center;margin-top:2rem"><a href="https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching" target="_blank" rel="noopener" class="part-cta">Réserver un échange de 30 minutes</a></p>
+        </div>
+      </section>
 
       <section class="part-contact">
         <div class="part-container">

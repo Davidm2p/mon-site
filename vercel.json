@@ -1,7 +1,20 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/sante-privee", "destination": "/organisations", "permanent": false },
-    { "source": "/directeur-etablissement", "destination": "/prise-de-poste", "permanent": false }
+    {
+      "source": "/sante-privee",
+      "destination": "/organisations",
+      "permanent": false
+    },
+    {
+      "source": "/directeur-etablissement",
+      "destination": "/managers",
+      "permanent": false
+    },
+    {
+      "source": "/prise-de-poste",
+      "destination": "/managers",
+      "permanent": true
+    }
   ]
 }
