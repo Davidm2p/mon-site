@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', function() {
     el('diag-result').style.display = 'none';
     box.style.display = 'flex';
     el('diag-nav').style.display = 'flex';
-    el('diag-question').style.display = 'block'; el('diag-consigne').style.display = 'block';
+    el('diag-question').style.display = 'block'; el('diag-consigne').style.display = cur < N ? 'block' : 'none';
     el('diag-num').style.display = 'block';
     el('diag-bar').parentElement.parentElement.style.display = 'flex';
   }
