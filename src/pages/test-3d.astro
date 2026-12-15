@@ -4,12 +4,20 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactForm from '../components/ContactForm.astro';
 const SITE_TITLE = "Quel manager êtes-vous ? Pilier, Bâtisseur ou Fédérateur | M²P";
-const SITE_DESCRIPTION = "7 questions, une minute : découvrez votre profil de manager et la force sur laquelle votre équipe s'appuie. Puis le revers de cette force. Gratuit, sans inscription.";
+const SITE_DESCRIPTION = "7 questions, une minute, et vous recevez votre analyse personnalisée : votre force de manager, son revers, et un premier essai pour avancer. Gratuit.";
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="sans-entete">
   <head>
+    <script is:inline>
+      // En-tête affiché seulement si le visiteur vient du site. Depuis LinkedIn, un e-mail ou un lien direct : pas d'en-tête.
+      try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.documentElement.classList.remove('sans-entete'); } catch (e) {}
+    </script>
+    <style is:global>
+      .sans-entete body > header { display: none; }
+      .sans-entete #test-3d { padding-top: 3rem !important; }
+    </style>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <style is:global>
       *, *::before, *::after { box-sizing: border-box; }
@@ -249,7 +257,7 @@ const SITE_DESCRIPTION = "7 questions, une minute : découvrez votre profil de m
       <!-- DIAGNOSTIC -->
       <section class="diagnostic" id="test-3d" style="padding-top: 7rem;">
         <div class="container">
-          <p class="eyebrow-ocre">Le test M²P · gratuit, sans inscription</p>
+          <p class="eyebrow-ocre">Le test M²P · gratuit</p>
           <h2 class="diag-h2">Quel manager êtes-vous ? Pilier, Bâtisseur ou Fédérateur.<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">7 questions, une minute.</span></h2>
           <div class="diag-wrap">
             <div class="diag-progress-row">
@@ -264,19 +272,8 @@ const SITE_DESCRIPTION = "7 questions, une minute : découvrez votre profil de m
               <button id="diag-next" class="btn-continuer" onclick="diagNext()" disabled>Continuer</button>
             </div>
             <div id="diag-result" style="display:none">
-              <div id="diag-scores" class="diag-scores"></div>
-              <div id="diag-cards"></div>
-              <p id="diag-note" class="diag-note"></p>
-              <div class="diag-teaser">
-                <p class="result-label">Dans votre analyse complète, par e-mail</p>
-                <ul class="result-list">
-                  <li>Le revers de votre force : quand elle décide à votre place.</li>
-                  <li>Ce qu'il vous coûte aujourd'hui, et d'où il vient.</li>
-                  <li>Votre premier essai, à faire dès cette semaine.</li>
-                </ul>
-              </div>
-              <a id="diag-link" href="/accompagnements" class="btn-ocre btn-block">Recevoir mon analyse détaillée</a>
-              <button class="btn-restart" onclick="diagRestart()">Recommencer</button>
+              <p class="diag-question" role="status">Votre analyse personnalisée est prête à vous être envoyée.</p>
+              <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">Recevoir mon analyse personnalisée</a>
             </div>
           </div>
         </div>
@@ -340,57 +337,9 @@ document.addEventListener('DOMContentLoaded', function() {
     ]}
   ];
   var P = [
-    {
-      "tag": "Pilier",
-      "d": "defendre",
-      "link": "https://portail.m2p-coaching.fr/analyse-defendre",
-      "titre": "Vous êtes un manager Pilier.",
-      "accroche": "Votre direction sait qu'elle peut compter sur vous. Vous portez les décisions, et on s'appuie sur vous.",
-      "miroir": [
-        "Votre équipe sait que vous tenez vos engagements.",
-        "Votre N+1 sait qu'il peut compter sur vous pour porter ses décisions.",
-        "Face à un objectif ambitieux, vous vous engagez.",
-        "Face à l'urgence, vous acceptez le délai.",
-        "Votre service répond présent aux projets de l'entreprise.",
-        "Quand quelqu'un décroche, vous faites en sorte que le service tienne.",
-        "Votre fierté : des engagements tenus."
-      ],
-      "phrase": "Toute force a un revers. Le vôtre a un nom, et il se repère."
-    },
-    {
-      "tag": "Bâtisseur",
-      "d": "deleguer",
-      "link": "https://portail.m2p-coaching.fr/analyse-deleguer",
-      "titre": "Vous êtes un manager Bâtisseur.",
-      "accroche": "Quand ça coince, c'est vers vous qu'on se tourne. Vous savez faire, et vous faites bien.",
-      "miroir": [
-        "Quand ça coince, c'est vers vous qu'on se tourne.",
-        "Votre N+1 apprécie la qualité du travail de votre service.",
-        "Face à un objectif ambitieux, vous savez déjà comment vous organiser.",
-        "Face à l'urgence, vous prenez le dossier en main.",
-        "Sur un projet transverse, vous vous impliquez vous-même.",
-        "Quand quelqu'un décroche, vous l'aidez en reprenant une partie de son travail.",
-        "Votre fierté : les dossiers difficiles réglés."
-      ],
-      "phrase": "Toute force a un revers. Le vôtre a un nom, et il se repère."
-    },
-    {
-      "tag": "Fédérateur",
-      "d": "deplaire",
-      "link": "https://portail.m2p-coaching.fr/analyse-deplaire",
-      "titre": "Vous êtes un manager Fédérateur.",
-      "accroche": "Dans votre équipe, chacun se sent écouté. Vous créez le lien qui fait tenir le collectif.",
-      "miroir": [
-        "Avec vous, on se sent écouté.",
-        "Votre N+1 apprécie le climat de votre équipe.",
-        "Face à un objectif ambitieux, vous pensez à la façon de l'annoncer.",
-        "Face à l'urgence, vous veillez à ne surcharger personne.",
-        "Sur un projet transverse, vous protégez l'équipe du débordement.",
-        "Quand quelqu'un décroche, vous cherchez à comprendre ce qu'il traverse.",
-        "Votre fierté : l'ambiance dans l'équipe."
-      ],
-      "phrase": "Toute force a un revers. Le vôtre a un nom, et il se repère."
-    }
+    { tag: "Pilier", d: "defendre", campagne: "pilier" },
+    { tag: "Bâtisseur", d: "deleguer", campagne: "batisseur" },
+    { tag: "Fédérateur", d: "deplaire", campagne: "federateur" }
   ];
   var cur=0, sc=[0,0,0], ans=[-1,-1,-1,-1,-1,-1,-1], ordre=[];
   function melange(t) { for (var k = t.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = t[k]; t[k] = t[j]; t[j] = x; } return t; }
@@ -418,7 +367,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     var next = el('diag-next');
     next.disabled = ans[cur] < 0;
-    next.textContent = cur === Q.length-1 ? 'Voir le résultat' : 'Continuer';
+    next.textContent = cur === Q.length-1 ? 'Recevoir mon analyse' : 'Continuer';
     el('diag-back').style.display = cur > 0 ? 'inline-block' : 'none';
     el('diag-result').style.display = 'none';
     box.style.display = 'flex';
@@ -442,64 +391,24 @@ document.addEventListener('DOMContentLoaded', function() {
     Q[cur-1].opts[ans[cur-1]].s.forEach(function(v, i) { sc[i] -= v; });
     cur--; render();
   };
-  window.diagRestart = function() { cur=0; sc=[0,0,0]; ans=[-1,-1,-1,-1,-1,-1,-1]; ordre=[]; render(); };
   function showResult() {
+    // Pas de résultat à l'écran : on envoie directement vers la page « Recevez votre analyse personnalisée ».
     el('diag-bar').style.width = '100%';
-    var total = sc.reduce(function(x, y) { return x + y; }, 0) || 1;
     var max = Math.max.apply(null, sc);
-    var box = el('diag-scores'); box.innerHTML = '';
-    var titre = document.createElement('p'); titre.className = 'scores-titre'; titre.textContent = 'Votre profil';
-    box.appendChild(titre);
-    P.forEach(function(p, i) {
-      var pct = Math.round(sc[i] / total * 100);
-      var row = document.createElement('div'); row.className = 'score-row' + (sc[i] === max ? ' score-row--top' : '');
-      var lab = document.createElement('span'); lab.className = 'score-lab'; lab.textContent = p.tag;
-      var tr = document.createElement('span'); tr.className = 'score-track';
-      var fill = document.createElement('span'); fill.className = 'score-fill'; fill.style.width = pct + '%';
-      tr.appendChild(fill);
-      var val = document.createElement('span'); val.className = 'score-val'; val.textContent = pct + ' %';
-      row.appendChild(lab); row.appendChild(tr); row.appendChild(val); box.appendChild(row);
-    });
-    var cards = el('diag-cards'); cards.innerHTML = '';
-    var mk = function(tag, cls, txt, parent) { var e = document.createElement(tag); e.className = cls; if (txt) e.textContent = txt; parent.appendChild(e); return e; };
-    P.forEach(function(p, i) {
-      if (sc[i] !== max) return;
-      var c = mk('div', 'result-card', '', cards);
-      mk('span', 'result-tag', p.tag, c);
-      mk('p', 'result-titre', p.titre, c);
-      mk('p', 'result-accroche', p.accroche, c);
-      var vus = []; ans.forEach(function(k, q) { if (k === i) vus.push(p.miroir[q]); });
-      var s1 = mk('div', 'result-sec', '', c);
-      mk('p', 'result-label', 'Ce que vos réponses montrent', s1);
-      mk('p', 'result-count', vus.length + ' réponse' + (vus.length > 1 ? 's' : '') + ' sur ' + Q.length + ' vont dans ce sens.', s1);
-      var ul = mk('ul', 'result-list', '', s1); vus.forEach(function(t) { mk('li', '', t, ul); });
-      mk('p', 'result-phrase', p.phrase, c);
-    });
-    var top = sc.indexOf(max);
-    var lien = el('diag-link');
-    var slug = function(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
-    var url = function(i) { return P[i].link + '?utm_source=site&utm_medium=test-3d&utm_campaign=' + encodeURIComponent(slug(P[i].tag)); };
-    var dslug = function(i) { return P[i].d; };
-    document.querySelectorAll('.diag-link-extra').forEach(function(x) { x.remove(); });
     var egaux = [];
     sc.forEach(function(v, i) { if (v === max) egaux.push(i); });
-    if (egaux.length === 2) {
-      var duo = egaux.map(dslug).join('-');
-      lien.href = 'https://portail.m2p-coaching.fr/analyse-' + duo + '?utm_source=site&utm_medium=test-3d&utm_campaign=' + duo;
-      lien.textContent = 'Recevoir mon analyse complète : ' + P[egaux[0]].tag + ' et ' + P[egaux[1]].tag;
-    } else {
-      lien.href = url(top);
-      lien.textContent = 'Recevoir mon analyse complète';
-    }
+    var d = egaux.length === 2 ? P[egaux[0]].d + '-' + P[egaux[1]].d : P[egaux[0]].d;
+    var url = 'https://portail.m2p-coaching.fr/analyse-' + d + '?utm_source=site&utm_medium=test-3d&utm_campaign=' + (egaux.length === 2 ? d : P[egaux[0]].campagne);
     if (window.gtag) { gtag('event', 'test_3d_resultat', { d_dominant: egaux.map(function(i) { return P[i].tag; }).join('+') }); }
-    var concernes = sc.filter(function(v) { return v / total >= 0.3; }).length;
-    el('diag-note').textContent = '';
+    // Lien de secours si la redirection tarde.
+    el('diag-link').href = url;
     el('diag-options').style.display = 'none';
     el('diag-nav').style.display = 'none';
     el('diag-question').style.display = 'none'; el('diag-consigne').style.display = 'none';
     el('diag-num').style.display = 'none';
     el('diag-bar').parentElement.parentElement.style.display = 'none';
     el('diag-result').style.display = 'block';
+    window.location.assign(url);
   }
   render();
 });
