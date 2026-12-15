@@ -248,6 +248,11 @@ const SITE_DESCRIPTION = "12 situations de manager, deux minutes, et vous receve
     font-size: 2.6rem;
   }
 }
+    
+      .diag-popup { border: 0; border-radius: 14px; padding: 2rem 1.75rem 1.75rem; max-width: 440px; width: calc(100% - 2.5rem); margin: auto; background: #fff; color: #535861; font-family: 'Inter', sans-serif; line-height: 1.6; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+      .diag-popup::backdrop { background: rgba(50,54,61,.6); }
+      .diag-popup p { margin: 0 0 1rem; }
+      .diag-popup .diag-popup-titre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.35rem; }
     </style>
   </head>
   <body>
@@ -272,9 +277,15 @@ const SITE_DESCRIPTION = "12 situations de manager, deux minutes, et vous receve
               <button id="diag-next" class="btn-continuer" onclick="diagNext()" disabled>Continuer</button>
             </div>
             <div id="diag-result" style="display:none">
-              <p class="diag-question" role="status">Votre analyse personnalisée est prête à vous être envoyée.</p>
-              <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">Recevoir mon analyse personnalisée</a>
+              <p class="diag-question">Votre analyse personnalisée est prête à vous être envoyée.</p>
+              <button type="button" id="diag-rouvrir" class="btn-ocre btn-block">Recevoir mon analyse</button>
             </div>
+            <dialog id="diag-popup" class="diag-popup" aria-labelledby="diag-popup-titre">
+              <p id="diag-popup-titre" class="diag-popup-titre">Votre analyse est prête.</p>
+              <p>Sur la page suivante, indiquez votre e-mail et <strong>cochez la case d'accord</strong>.</p>
+              <p><strong>Si vous ne cochez pas la case, vous ne recevrez pas votre résultat.</strong></p>
+              <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">J'ai compris, je continue</a>
+            </dialog>
           </div>
         </div>
       </section>
@@ -432,7 +443,6 @@ document.addEventListener('DOMContentLoaded', function() {
     var p = P[enTete()[0]];
     var url = 'https://portail.m2p-coaching.fr/analyse-' + p.d + '?utm_source=site&utm_medium=test-3d&utm_campaign=' + p.campagne;
     if (window.gtag) { gtag('event', 'test_3d_resultat', { d_dominant: p.tag, departage: cur === N ? 'oui' : 'non' }); }
-    // Lien de secours si la redirection tarde.
     el('diag-link').href = url;
     el('diag-options').style.display = 'none';
     el('diag-nav').style.display = 'none';
@@ -440,7 +450,10 @@ document.addEventListener('DOMContentLoaded', function() {
     el('diag-num').style.display = 'none';
     el('diag-bar').parentElement.parentElement.style.display = 'none';
     el('diag-result').style.display = 'block';
-    window.location.assign(url);
+    // Pop-up : rappelle la case d'accord avant la page d'envoi.
+    var pop = el('diag-popup');
+    el('diag-rouvrir').onclick = function() { pop.showModal(); };
+    pop.showModal();
   }
   render();
 });
