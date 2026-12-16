@@ -66,7 +66,8 @@ import { RESERVATION } from '../data/analyse.js';
     if (/[{}<>]/.test(prenom)) prenom = '';
     let s = null;
     try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
-    const a = construire(s && s.main === main ? { ...s, main } : { main });
+    // Les dernières réponses enregistrées sur cet appareil priment sur le profil du lien (test refait depuis le mail).
+    const a = construire(s && SLUGS[s.main] ? s : { main });
     const avec = (t) => (prenom ? `${prenom}, ${t}` : t[0].toUpperCase() + t.slice(1));
     $('profil').textContent = `Votre portrait de manager ${a.profil}`;
     $('titre').textContent = avec(a.titre);
