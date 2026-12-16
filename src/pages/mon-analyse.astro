@@ -26,9 +26,10 @@ import { RESERVATION } from '../data/analyse.js';
     .btn-2:hover { background: #fff; color: var(--anthracite); }
     .page :focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
     .portrait { border: 0; background: var(--the); color: var(--encre); border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
-    .page .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: var(--encre); }
-    .page .portrait h1 { margin: 0; color: var(--encre); font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
-    .page #dosage { margin: 1rem 0 1.25rem; }
+    .page .portrait h1 { margin: 0; color: var(--encre); font-size: 1.25rem; font-weight: 600; }
+    .page .portrait h1 strong { display: block; font-size: clamp(2.6rem, 12vw, 4.2rem); font-weight: 700; line-height: 1.1; margin-top: .15rem; }
+    .page #titre { margin: .6rem 0 0; font-size: 1.25rem; font-weight: 600; }
+    .page #dosage { margin: 1.5rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid rgba(52,58,54,.25); }
     #parts { list-style: none; margin: 0; padding: 0; }
     #parts li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: center; gap: .75rem; font-size: .95rem; margin-top: .5rem; }
     #parts li:first-child { font-weight: 700; }
@@ -68,8 +69,8 @@ import { RESERVATION } from '../data/analyse.js';
       <img class="logo" src="/logo.png" alt="M²P Coaching & Développement" />
   <article id="analyse" hidden>
     <header class="portrait">
-      <p class="sur" id="profil"></p>
-      <h1 id="titre"></h1>
+      <h1><span id="vous"></span> <strong id="profil"></strong></h1>
+      <p id="titre"></p>
       <div id="dosage-bloc"><p id="dosage"></p><ul id="parts"></ul></div>
     </header>
     <aside id="incomplet" class="carte ecran" hidden>
@@ -131,8 +132,8 @@ import { RESERVATION } from '../data/analyse.js';
     // Les dernières réponses enregistrées sur cet appareil priment sur le profil du lien (test refait depuis le mail).
     const a = construire(s || { main });
     const avec = (t) => (prenom ? `${prenom}, ${t}` : t[0].toUpperCase() + t.slice(1));
-    $('profil').textContent = `Votre portrait de manager ${a.profil}`;
-    $('titre').textContent = avec(a.titre);
+    $('vous').textContent = avec('vous êtes un manager'); $('profil').textContent = a.profil;
+    $('titre').textContent = `${a.titre[0].toUpperCase()}${a.titre.slice(1)}.`;
     $('dosage').textContent = a.dosage; $('dosage-bloc').hidden = !a.dosage;
     $('parts').replaceChildren(...a.parts.filter((p) => p.n).map((p) => {
       const li = document.createElement('li'), b = document.createElement('span'), r = document.createElement('i');
