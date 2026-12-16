@@ -4,8 +4,16 @@ import { RESERVATION } from '../data/analyse.js';
 ---
 <Essai titre="Votre analyse · M²P Coaching & Développement">
   <style is:global>
-    .etiquette { display: inline-block; background: #8f6230; color: #fff; font-weight: 600; font-size: .85rem; padding: .25rem .9rem; border-radius: 50px; margin: 1.5rem 0 0; }
-    .etiquette + h1 { margin-top: .75rem; }
+    .portrait { background: var(--anthracite); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
+    .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: #f0cfa6; }
+    .portrait h1 { margin: 0; color: #fff; font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
+    #dosage { margin: 1rem 0 1.25rem; }
+    #parts { list-style: none; margin: 0; padding: 0; }
+    #parts li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: center; gap: .75rem; font-size: .95rem; margin-top: .5rem; }
+    #parts li:first-child { font-weight: 700; }
+    .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.16); overflow: hidden; }
+    .barre i { display: block; height: 100%; border-radius: 50px; background: #A8B8A2; }
+    #parts li:first-child .barre i { background: #dba970; }
     .carte { background: #fff; border-radius: 14px; padding: 1.25rem 1.5rem; margin: 2.25rem 0; }
     .carte h2 { margin-top: 0; } .carte p:last-child { margin-bottom: 0; }
     .garder { margin-top: 2rem; }
@@ -15,14 +23,17 @@ import { RESERVATION } from '../data/analyse.js';
       body { background: #fff; font-size: 11pt; line-height: 1.5; }
       main { max-width: none; padding: 0; }
       .ecran { display: none !important; } .imprime { display: block; }
+      .portrait { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem 1.4rem; break-inside: avoid; }
       .carte { border: 1px solid #bbb; } .carte, .ligne { break-inside: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
       .ligne { border-bottom: 1px solid #999; height: 3.2rem; margin-bottom: .8rem; font-weight: 600; }
     }
   </style>
   <article id="analyse" hidden>
-    <p class="etiquette" id="profil"></p>
-    <h1 id="titre"></h1>
-    <p id="dosage"></p>
+    <header class="portrait">
+      <p class="sur" id="profil"></p>
+      <h1 id="titre"></h1>
+      <div id="dosage-bloc"><p id="dosage"></p><ul id="parts"></ul></div>
+    </header>
     <h2>Ce que vous apportez</h2><p id="apporte"></p>
     <section id="facon-bloc"><h2 id="facon-titre"></h2><div id="facon"></div></section>
     <h2>Ce que votre force peut encore ouvrir</h2><p id="ouvrir"></p>
@@ -57,9 +68,15 @@ import { RESERVATION } from '../data/analyse.js';
     try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
     const a = construire(s && s.main === main ? { ...s, main } : { main });
     const avec = (t) => (prenom ? `${prenom}, ${t}` : t[0].toUpperCase() + t.slice(1));
-    $('profil').textContent = `Manager ${a.profil}`;
+    $('profil').textContent = `Votre portrait de manager ${a.profil}`;
     $('titre').textContent = avec(a.titre);
-    $('dosage').textContent = a.dosage; $('dosage').hidden = !a.dosage;
+    $('dosage').textContent = a.dosage; $('dosage-bloc').hidden = !a.dosage;
+    $('parts').replaceChildren(...a.parts.filter((p) => p.n).map((p) => {
+      const li = document.createElement('li'), b = document.createElement('span'), r = document.createElement('i');
+      b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponses sur 12`);
+      r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(p.nom, b);
+      return li;
+    }));
     $('apporte').textContent = a.apporte;
     $('facon-bloc').hidden = !a.facon.length;
     $('facon-titre').textContent = `Votre façon à vous d'être ${a.profil}`;

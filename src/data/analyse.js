@@ -80,11 +80,16 @@ export function construire({ r, d, main }) {
   const T = TEXTES[main];
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: `${T.apporte} ${RECRUTEUR}`, ouvrir: T.ouvrir, dosage: '', facon: [], energie: '', essai: ESSAIS[energie ? d : main], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: `${T.apporte} ${RECRUTEUR}`, ouvrir: T.ouvrir, dosage: '', parts: [], facon: [], energie: '', essai: ESSAIS[energie ? d : main], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
-  a.dosage = `Sur 12 situations, vous avez répondu ${ordre.filter((p) => n[p]).map((p) => `${n[p]} fois en ${PROFILS[p]}`).join(', ').replace(/, ([^,]*)$/, ' et $1')}.`;
+  a.parts = ordre.map((p) => ({ nom: PROFILS[p], n: n[p] }));
+  const part = (p) => (n[p] >= 3 ? 'une belle part de' : 'une touche de');
+  const autres = ordre.slice(1).filter((p) => n[p]);
+  a.dosage = !autres.length
+    ? `Vous êtes ${PROFILS[main]}, d'un bout à l'autre du test.`
+    : `Vous êtes d'abord ${PROFILS[main]}, avec ${part(autres[0])} ${PROFILS[autres[0]]}${autres[1] === undefined ? '' : ` et ${part(autres[1]) === part(autres[0]) ? 'de' : part(autres[1])} ${PROFILS[autres[1]]}`}.`;
   const pris = new Set();
   const prendre = (p) => {
     const q = [...PRIORITE[p], ...QUESTIONS.keys()].find((i) => r[i] === p && !pris.has(i));

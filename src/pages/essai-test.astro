@@ -60,7 +60,7 @@ import Essai from '../layouts/EssaiParcours.astro';
     <h2 id="capture-titre" tabindex="-1">Recevez votre analyse personnalisée</h2>
     <p>Elle arrive par e-mail. Cochez la case si vous voulez aussi mes conseils pour passer à l'action.</p>
     <form id="formulaire">
-      <label class="champ">Prénom et nom *<input type="text" name="nom" autocomplete="name" required pattern=".*\S+\s+\S+.*" title="Indiquez votre prénom et votre nom" /></label>
+      <label class="champ">Prénom et nom *<input type="text" name="nom" autocomplete="name" required pattern={String.raw`.*\S\s+\S.*`} title="Indiquez votre prénom et votre nom" /></label>
       <label class="champ">E-mail *<input type="email" name="email" autocomplete="email" required /></label>
       <label><input type="checkbox" name="accord" /><span>J'accepte de recevoir des mails de M²P Coaching & Développement : conseils et présentation des accompagnements. Désinscription en un clic à tout moment.</span></label>
       <button class="btn">Recevoir mon analyse</button>
