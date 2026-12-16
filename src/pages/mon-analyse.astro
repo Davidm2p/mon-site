@@ -93,6 +93,9 @@ import { RESERVATION } from '../data/analyse.js';
   else {
     let prenom = (lien.get('prenom') || '').trim().slice(0, 40);
     if (/[{}<>]/.test(prenom)) prenom = '';
+    // Majuscule au prénom, quelle que soit la saisie : « david », « DAVID », « jean-pierre ».
+    if (prenom === prenom.toLocaleUpperCase('fr')) prenom = prenom.toLocaleLowerCase('fr');
+    prenom = prenom.replace(/(^|[\s'’-])(\p{L})/gu, (_, avant, lettre) => avant + lettre.toLocaleUpperCase('fr'));
     let s = null;
     try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
     // Les dernières réponses enregistrées sur cet appareil priment sur le profil du lien (test refait depuis le mail).
