@@ -56,6 +56,7 @@ import { RESERVATION } from '../data/analyse.js';
     .garder p:last-child { margin: 1rem 0 0; text-align: center; } .page .garder a { color: var(--anthracite); font-weight: 600; }
     .suite { background: var(--encre); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin-top: 2.5rem; }
     .page .suite h2 { color: #fff; font-size: 1.6rem; margin: 0 0 1rem; }
+    .enjeu { border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 1rem; margin-bottom: 1.75rem; } .page #enjeu p:last-child { font-size: 1.2rem; font-weight: 600; line-height: 1.5; color: #E9C79F; }
     .suite .btn { color: var(--encre); padding: 1.2rem 1rem; } .suite .btn:hover { background: #dbb083; color: var(--encre); }
     .page .suite .note { margin: .9rem 0 0; font-size: .95rem; text-align: center; }
     #back-to-top { display: none !important; }
@@ -105,6 +106,11 @@ import { RESERVATION } from '../data/analyse.js';
     <section class="carte"><h2>À essayer cette semaine</h2><p id="essai"></p>
       <p>Après, notez deux choses : ce qui s'est passé, et ce que vous vous étiez dit juste avant. La deuxième est souvent la plus intéressante.</p></section>
     <section class="suite">
+      <div class="ecran enjeu">
+        <h2>Dans un an, si rien ne bouge</h2>
+        <div id="enjeu"></div>
+        <p>Ce n'est pas une prédiction. C'est un scénario que j'ai vu revenir, à chaque place que j'ai occupée autour de la vôtre.</p>
+      </div>
       <h2 id="debut"></h2>
       <p id="limite"></p>
       <p>Pour que ça change vraiment, il faut trouver ce qui déclenche ce réflexe chez vous, puis s'entraîner sur vos vraies situations, avec quelqu'un en face. C'est mon métier.</p>
@@ -183,6 +189,7 @@ import { RESERVATION } from '../data/analyse.js';
     $('ouvrir').textContent = a.ouvrir;
     $('energie').textContent = a.energie; $('energie').hidden = !a.energie;
     $('essai').textContent = a.essai;
+    $('enjeu').replaceChildren(...a.enjeu.map((t) => el('p', t)));
     $('debut').textContent = avec("ce test montre où ça bloque. Il ne le débloque pas.");
     $('limite').textContent = `L'essai de la semaine va vous apprendre quelque chose. Mais un réflexe installé depuis des années ne change pas avec une phrase. Quand la pression remonte, il revient, et ${a.retour}.`;
     // Espaces insécables : pas de guillemet ni de point d'interrogation seul en début de ligne.

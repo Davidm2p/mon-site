@@ -81,6 +81,12 @@ export const NET = [
   "C'est ce qui vous rend si efficace. C'est aussi comme ça qu'un dossier arrive sur votre bureau sans que personne vous l'ait demandé.",
   "C'est ce qui donne envie de vous parler. C'est aussi comme ça qu'on répond « on verra », alors que la réponse est non.",
 ];
+// L'enjeu : la même situation dans un an, si rien ne bouge. Affiché à l'écran seulement, jamais dans le PDF.
+export const ENJEU = [
+  ["L'objectif a encore monté, et vous avez encore dit oui. Votre équipe ne vous demande plus de la défendre. Elle a cessé d'y croire. Quelqu'un sur qui vous comptiez est parti.", "Et à votre entretien annuel, après tout ce que vous avez porté, on vous dit qu'il vous manque du leadership."],
+  ["C'est toujours vous qu'on appelle, et vos soirées y passent. Votre équipe attend vos corrections. Celui qui voulait apprendre est parti apprendre ailleurs.", "Puis le poste du dessus se libère. On ne vous le propose pas : là où vous êtes, personne ne peut vous remplacer."],
+  ["Le recadrage attend toujours, et toute l'équipe l'a vu. Ceux qui travaillent bien compensent pour les autres, puis ils se lassent. Le plus solide est parti.", "Et le jour où vous dites enfin non, on vous répond : « Pourquoi maintenant ? »"],
+];
 // Fin de page : quand la pression remonte, ce que le réflexe fait revenir.
 export const RETOUR = ['on dit oui', 'on reprend le dossier', 'on répond « on verra »'];
 export const ENERGIE = [
@@ -151,7 +157,7 @@ export function construire({ r, d, main }) {
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
   const dd = energie ? d : main;
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, net: '', retour: RETOUR[main], ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, net: '', retour: RETOUR[main], enjeu: ENJEU[main], ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
