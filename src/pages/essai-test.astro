@@ -15,6 +15,7 @@ import Essai from '../layouts/EssaiParcours.astro';
     .nav { display: flex; gap: .6rem; } .nav .btn-2 { width: auto; }
   </style>
   <h1>Quel manager êtes-vous ?</h1>
+  <p id="deja" hidden><a class="btn" id="voir-deja">Essai : voir ma dernière analyse</a></p>
   <form id="test">
     <div class="piste"><div id="barre"></div></div>
     <p class="num" id="num" aria-live="polite"></p>
@@ -24,14 +25,20 @@ import Essai from '../layouts/EssaiParcours.astro';
   </form>
   <section id="fin" hidden>
     <h2>Votre analyse est prête.</h2>
-    <p>Elle vous attend dans votre boîte mail : ouvrez le mail 1 dans ce navigateur.</p>
-    <p><strong>Essai :</strong> l'étape du formulaire est sautée ici, pour ne pas vous inscrire dans le tunnel en ligne.</p>
+    <p><strong>Essai :</strong> le formulaire et le mail 1 sont sautés ici. Dans le vrai parcours, ce bouton n'existe pas : le lien arrive par mail.</p>
+    <p><a class="btn" id="voir">Voir mon analyse</a></p>
     <button type="button" class="btn btn-2" id="refaire">Refaire le test</button>
   </section>
 </Essai>
 <script>
-  import { QUESTIONS, QUESTION_13, DEPARTAGE, CLE } from '../data/analyse.js';
+  import { QUESTIONS, QUESTION_13, DEPARTAGE, CLE, SLUGS } from '../data/analyse.js';
   const $ = (id) => document.getElementById(id);
+  // Essai seulement : lien direct, avec le prénom de David.
+  const lien = (main) => `/mon-analyse#profil=${SLUGS[main]}&prenom=David`;
+  try {
+    const s = JSON.parse(localStorage.getItem(CLE) || 'null');
+    if (s && SLUGS[s.main]) { $('voir-deja').setAttribute('href', lien(s.main)); $('deja').hidden = false; }
+  } catch { /* rien d'enregistré */ }
   const melange = (t) => t.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const ordres = [...QUESTIONS, QUESTION_13].map(() => melange([0, 1, 2]));
   let i = 0, rep = [], depart = null;
@@ -62,7 +69,7 @@ import Essai from '../layouts/EssaiParcours.astro';
     if (i === 12 && egal.length > 1) { i = 13; return montrer(); }
     const main = egal.length > 1 ? depart : egal[0];
     try { localStorage.setItem(CLE, JSON.stringify({ r: rep.slice(0, 12), d: rep[12], main })); } catch { /* navigation privée : version générale */ }
-    $('test').hidden = true; $('fin').hidden = false;
+    $('voir').setAttribute('href', lien(main)); $('deja').hidden = true; $('test').hidden = true; $('fin').hidden = false;
   });
   $('retour').addEventListener('click', () => { i--; montrer(); });
   $('refaire').addEventListener('click', () => location.reload());
