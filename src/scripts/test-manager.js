@@ -34,6 +34,10 @@ function marquer() {
 }
 function fin(main) {
   try { localStorage.setItem(CLE, JSON.stringify({ r: ans.slice(0, N), d: ans[N], main })); } catch { /* navigation privée : l'analyse générale du profil s'affichera */ }
+  // Déjà inscrit, venu du mail sur un autre appareil : pas de second formulaire.
+  let retour = null;
+  try { retour = sessionStorage.getItem('m2p-retour'); if (localStorage.getItem(CLE)) sessionStorage.removeItem('m2p-retour'); else retour = null; } catch { retour = null; }
+  if (retour) { location.href = `/mon-analyse#profil=${SLUGS[main]}${retour === '1' ? '' : `&prenom=${encodeURIComponent(retour)}`}`; return; }
   if (window.gtag) window.gtag('event', 'test_3d_resultat', { d_dominant: PROFILS[main], departage: cur > N ? 'oui' : 'non' });
   el('diag-link').href = `https://portail.m2p-coaching.fr/analyse-${D[main]}?utm_source=site&utm_medium=test-3d&utm_campaign=${SLUGS[main]}`;
   el('diag-bar').style.width = '100%';

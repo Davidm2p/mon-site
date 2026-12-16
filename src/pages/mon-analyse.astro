@@ -11,7 +11,7 @@ import { RESERVATION } from '../data/analyse.js';
     <BaseHead title="Votre analyse | M²P" description="Votre analyse personnalisée de manager." />
     <meta name="robots" content="noindex, nofollow" />
     <style is:global>
-    :root { --fond: #F4F1EA; --anthracite: #535861; --sage: #7F9B88; --the: #A8B8A2; --ocre: #C99763; --ocre-h: #b07d45; }
+    :root { --fond: #F4F1EA; --anthracite: #535861; --sage: #7F9B88; --the: #A8B8A2; --ocre: #C99763; --ocre-h: #b07d45; --encre: #343a36; }
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body { font-family: 'Inter', sans-serif; font-size: 1.05rem; background: var(--fond); color: var(--anthracite); }
@@ -25,19 +25,30 @@ import { RESERVATION } from '../data/analyse.js';
     .btn-2 { background: transparent; color: var(--anthracite); border: 2px solid var(--sage); }
     .btn-2:hover { background: #fff; color: var(--anthracite); }
     .page :focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
-    .portrait { border: 0; background: var(--anthracite); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
-    .page .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: var(--fond); }
-    .page .portrait h1 { margin: 0; color: #fff; font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
+    .portrait { border: 0; background: var(--the); color: var(--encre); border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
+    .page .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: var(--encre); }
+    .page .portrait h1 { margin: 0; color: var(--encre); font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
     .page #dosage { margin: 1rem 0 1.25rem; }
     #parts { list-style: none; margin: 0; padding: 0; }
     #parts li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: center; gap: .75rem; font-size: .95rem; margin-top: .5rem; }
     #parts li:first-child { font-weight: 700; }
-    .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.16); overflow: hidden; }
-    .barre i { display: block; height: 100%; border-radius: 50px; background: var(--the); }
-    #parts li:first-child .barre i { background: var(--ocre); }
+    .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.6); overflow: hidden; }
+    .barre i { display: block; height: 100%; border-radius: 50px; background: #5f7b68; }
+    #parts li:first-child .barre i { background: var(--ocre-h); }
     .carte { background: #fff; border-top: 4px solid var(--ocre); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 2.25rem 0; }
     .page .carte h2 { margin-top: 0; } .carte p:last-child { margin-bottom: 0; }
     .garder { margin-top: 2rem; }
+    .page h3 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0 0 .4rem; color: var(--anthracite); }
+    .moment { background: #fff; border-top: 4px solid var(--sage); border-radius: 14px; padding: 1.25rem 1.5rem; margin-top: 1rem; }
+    .moment .tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+    .moment .role { font-weight: 700; color: var(--anthracite); border-bottom: 3px solid var(--the); line-height: 1.3; }
+    .page .moment p { margin: .5rem 0 0; }
+    .page .moment .exemple { border-left: 3px solid var(--the); padding-left: 1rem; margin-top: .9rem; font-style: italic; }
+    .contraste { background: #E3E8DF; border-radius: 14px; padding: 1.5rem; margin-top: 2.25rem; }
+    .page .contraste h2 { margin-top: 0; } .contraste p:first-child { font-size: 1.15rem; font-weight: 600; line-height: 1.5; } .contraste p:last-child { margin-bottom: 0; }
+    .phrases-bloc { margin-top: 1.75rem; }
+    #phrases { list-style: none; margin: 0; padding: 0; } #phrases li { border-left: 3px solid var(--ocre); padding: .15rem 0 .15rem 1rem; margin-top: .75rem; font-weight: 600; }
+    .inviter { margin-top: 1.5rem; } .inviter img { float: left; width: 96px; height: 96px; object-fit: cover; object-position: center 15%; border-radius: 50%; margin: 0 1.1rem .75rem 0; } .inviter .btn { clear: both; }
     .imprime { display: none; }
     @media print {
       @page { margin: 18mm; }
@@ -46,7 +57,7 @@ import { RESERVATION } from '../data/analyse.js';
       body > footer, #back-to-top { display: none !important; }
       .ecran { display: none !important; } .imprime { display: block; }
       .portrait { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem 1.4rem; break-inside: avoid; }
-      .carte { border: 1px solid #bbb; } .carte, .ligne { break-inside: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
+      .carte { border: 1px solid #bbb; } .carte, .ligne, .moment, .contraste, .phrases-bloc, #phrases li { break-inside: avoid; } .moment { border: 1px solid #ccc; } .contraste { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h3 { break-after: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
       .ligne { border-bottom: 1px solid #999; height: 3.2rem; margin-bottom: .8rem; font-weight: 600; }
     }
     </style>
@@ -60,18 +71,31 @@ import { RESERVATION } from '../data/analyse.js';
       <h1 id="titre"></h1>
       <div id="dosage-bloc"><p id="dosage"></p><ul id="parts"></ul></div>
     </header>
-    <h2>Ce que vous apportez</h2><p id="apporte"></p>
-    <section id="facon-bloc"><h2 id="facon-titre"></h2><div id="facon"></div></section>
+    <aside id="incomplet" class="carte ecran" hidden>
+      <h2>Il manque le plus intéressant : vos réponses</h2>
+      <p>Elles sont restées dans le navigateur où vous avez fait le test. Ce que vous lisez ici présente votre profil en général.</p>
+      <p>Pour lire votre analyse personnelle, ouvrez le lien du mail dans ce navigateur-là, ou refaites le test ici. Votre analyse s'affichera juste après, sans formulaire.</p>
+      <a class="btn" href="/test-3d">Refaire le test ici, en deux minutes</a>
+    </aside>
+    <h2>Ce que vous apportez</h2><div id="apporte"></div>
+    <section id="moments-bloc"><h2>Vos réponses, relues ensemble</h2>
+      <p>J'ai regroupé les 12 situations en trois moments de votre rôle. Vous n'y répondez pas forcément de la même façon.</p>
+      <div id="moments"></div>
+    </section>
+    <section id="contraste-bloc" class="contraste"><h2>Ce qui ressort</h2><div id="contraste"></div></section>
     <h2>Ce que votre force peut encore ouvrir</h2><p id="ouvrir"></p>
     <p id="energie" class="ecran"></p>
-    <section class="carte"><h2>À essayer cette semaine</h2><p id="essai"></p></section>
+    <section class="phrases-bloc"><h3>Trois phrases à garder sous la main</h3><ul id="phrases"></ul></section>
+    <section class="carte"><h2>À essayer cette semaine</h2><p id="essai"></p>
+      <p>Après, notez deux choses : ce qui s'est passé, et ce que vous vous étiez dit juste avant. La deuxième est souvent la plus intéressante.</p></section>
     <h2 id="debut"></h2>
     <p id="limite"></p>
-    <div class="ecran">
-      <p>Racontez-moi. On prend 30 minutes pour regarder où votre force peut vous emmener, sans engagement.</p>
+    <div class="ecran inviter">
+      <img src="/david.jpg" alt="David Delord" width="96" height="96" />
+      <p>Choisissez une situation qui compte pour vous en ce moment, et racontez-la-moi. On la regarde ensemble pendant 30 minutes, sans engagement.</p>
       <a class="btn" href={RESERVATION} target="_blank" rel="noopener">Aller plus loin avec David</a>
-      <div class="garder"><p>Envie de la garder ?</p><button type="button" class="btn btn-2" id="pdf">Enregistrer mon analyse en PDF</button></div>
     </div>
+    <div class="ecran garder"><p>Envie de garder votre analyse ?</p><button type="button" class="btn btn-2" id="pdf">Enregistrer mon analyse en PDF</button></div>
     <div class="imprime">
       <h2>Mes notes</h2>
       <p class="ligne">Ce que j'ai essayé</p><p class="ligne">Ce qui s'est passé</p><p class="ligne">Ce que je veux regarder ensuite</p>
@@ -110,15 +134,30 @@ import { RESERVATION } from '../data/analyse.js';
       r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(p.nom, b);
       return li;
     }));
-    $('apporte').textContent = a.apporte;
-    $('facon-bloc').hidden = !a.facon.length;
-    $('facon-titre').textContent = `Votre façon à vous d'être ${a.profil}`;
-    $('facon').replaceChildren(...a.facon.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
+    const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
+    $('incomplet').hidden = a.complet;
+    // Arrivé par le mail sans ses réponses : le test refait ici mènera droit à l'analyse (voir test-manager.js).
+    try { if (a.complet) sessionStorage.removeItem('m2p-retour'); else sessionStorage.setItem('m2p-retour', prenom || '1'); } catch { /* sans conséquence */ }
+    $('apporte').replaceChildren(...a.apporte.map((t) => el('p', t)));
+    $('moments-bloc').hidden = $('contraste-bloc').hidden = !a.complet;
+    $('moments').replaceChildren(...a.moments.map((m) => {
+      const s = el('section', '', 'moment'), t = el('div', '', 'tete');
+      t.append(el('h3', m.titre), el('span', m.role, 'role'));
+      s.append(t, el('p', m.texte), ...m.exemples.map((x) => el('p', x, 'exemple')));
+      return s;
+    }));
+    $('contraste').replaceChildren(...a.contraste.map((t) => el('p', t)));
+    $('phrases').replaceChildren(...a.phrases.map((t) => el('li', t)));
     $('ouvrir').textContent = a.ouvrir;
     $('energie').textContent = a.energie; $('energie').hidden = !a.energie;
     $('essai').textContent = a.essai;
     $('debut').textContent = avec("ce n'est qu'un début");
-    $('limite').textContent = `${a.complet ? 'Ce portrait part de 13 réponses.' : 'Ce portrait présente votre profil.'} Il ne connaît pas encore votre équipe, votre direction, ni ce que vous avez envie de faire de ce rôle. C'est là que ça devient intéressant.`;
+    $('limite').textContent = a.complet
+      ? "Vos réponses montrent comment vous faites. Elles ne disent pas pourquoi une phrase sort facilement avec une personne, et pas avec une autre. Elles ne connaissent pas non plus votre équipe, ni ce que vous voulez faire de ce rôle."
+      : "Ce portrait présente votre profil. Il ne connaît ni vos réponses, ni votre équipe, ni ce que vous voulez faire de ce rôle.";
+    // Espaces insécables : pas de guillemet ni de point d'interrogation seul en début de ligne.
+    const w = document.createTreeWalker($('analyse'), NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1');
     $('analyse').hidden = false;
     $('pdf').addEventListener('click', () => window.print());
   }

@@ -75,12 +75,52 @@ export const ESSAIS = [
   "Préparez une phrase pour votre prochaine réponse difficile : « C'est non pour cette fois, et voilà pourquoi. » Dites-la tranquillement. Puis regardez ce que ça change.",
 ];
 
+// Lecture croisée : les 12 situations regroupées en trois moments du rôle.
+export const MOMENTS = [
+  { titre: 'Face à votre direction', court: 'devant votre direction', q: [0, 2, 9, 11], textes: [
+    "Votre direction sait vite où elle en est avec vous : vous confirmez, vous annoncez, vous tenez. Dans un comité, c'est précieux. Et le jour où vous posez une condition, on l'écoute d'autant plus.",
+    "Vous parlez concret. Quand on discute encore du principe, vous avez déjà la mise en place en tête. Votre direction repart avec un plan, pas seulement avec un accord.",
+    "Vous apportez ce que votre direction voit moins bien de sa place : la charge, les réactions, ce qu'une décision va changer pour les gens. Vous faites le lien entre les deux.",
+  ] },
+  { titre: 'Avec votre équipe', court: 'avec votre équipe', q: [3, 4, 5, 6, 7], textes: [
+    "Vous donnez des repères qui ne bougent pas : les dates, les règles, l'objectif. Quand tout s'accélère, votre équipe sait sur quoi s'appuyer.",
+    "Vous êtes avec eux dans le travail. Vous montrez, vous prenez votre part, vous trouvez une méthode. On apprend beaucoup à côté de quelqu'un qui fait.",
+    "Vous laissez de la place. Vous demandez, vous réunissez, vous faites confiance. Alors les gens vous disent les choses, et ça, aucun tableau de bord ne vous le donnera.",
+  ] },
+  { titre: 'Quand il faut aller vite', court: "dans l'urgence", q: [1, 8, 10], textes: [
+    "Vous cherchez d'abord un appui solide : ce qu'on attend, pour quand, et qui décide. Vous évitez à tout le monde de courir dans la mauvaise direction.",
+    "Vous avancez. Vous traitez, vous apprenez, vous trouvez. Les jours de bousculade, on est content que vous soyez là.",
+    "Vous cherchez qui est disponible, qui sait, qui a un avis. Même pressé, vous pensez à plusieurs.",
+  ] },
+];
+export const ARTICLES = ['votre direction', 'le travail à faire', 'votre équipe'];
+export const PHRASES = [
+  ["« Oui, et pour y arriver, il nous faudrait… »", "« Je peux vous le rendre vendredi. Pour mercredi, il faut décaler autre chose. »", "« Avant qu'on décide, je voudrais vous dire ce que je vois du terrain. »"],
+  ["« Voilà le résultat que j'attends. La méthode, c'est toi qui choisis. »", "« On en reparle jeudi. D'ici là, c'est toi qui as la main. »", "« Et toi, qu'est-ce que tu proposes ? »"],
+  ["« C'est non pour cette fois, et voilà pourquoi. »", "« J'ai quelque chose à te dire, et je préfère te le dire directement. »", "« La décision est prise. Je vais t'expliquer ce qu'elle change pour toi. »"],
+];
+
+/** Profil dominant d'un moment, ou les profils à égalité. */
+function lire(r, qs) {
+  const n = [0, 1, 2].map((p) => qs.filter((q) => r[q] === p).length);
+  const m = Math.max(...n);
+  return [0, 1, 2].filter((p) => n[p] === m);
+}
+function contraste(l) {
+  const [dir, eq, vite] = l.map((x) => (x.length === 1 ? x[0] : -1));
+  if (dir >= 0 && eq >= 0 && dir !== eq) return [`Vous n'êtes pas tout à fait le même manager selon la pièce où vous entrez. Devant votre direction, vous êtes plutôt ${PROFILS[dir]}. Avec votre équipe, plutôt ${PROFILS[eq]}.`, "Votre équipe connaît donc une facette de vous que votre direction voit peut-être moins, et l'inverse est vrai aussi. Que se passerait-il si chacune voyait les deux ?"];
+  if (dir >= 0 && dir === eq && vite >= 0 && vite !== dir) return [`Devant votre direction comme avec votre équipe, vous êtes ${PROFILS[dir]}. Et quand il faut aller vite, un autre réflexe arrive : ${PROFILS[vite]}.`, "C'est intéressant, parce que l'urgence laisse peu de temps pour choisir. Ce réflexe-là, depuis quand l'avez-vous ?"];
+  if (dir >= 0 && dir === eq && eq === vite) return [`Devant votre direction, avec votre équipe, dans l'urgence : vous êtes ${PROFILS[dir]} partout. On sait à qui on a affaire, et ça met les gens en confiance.`, "Une façon de faire aussi stable vient souvent de loin. Savez-vous d'où vient la vôtre ?"];
+  return ["Votre façon de faire bouge selon les moments. Vous avez plusieurs réflexes sous la main, et vous passez de l'un à l'autre.", "Votre entourage le voit sans doute mieux que vous. Que diraient votre N+1 et votre équipe, si on leur demandait de vous décrire en un mot ? Diraient-ils le même ?"];
+}
+
 /** Construit l'analyse. r : 12 réponses (0, 1 ou 2), d : question 13, main : profil principal. Sans r, version générale du profil. */
 export function construire({ r, d, main }) {
   const T = TEXTES[main];
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: `${T.apporte} ${RECRUTEUR}`, ouvrir: T.ouvrir, dosage: '', parts: [], facon: [], energie: '', essai: ESSAIS[energie ? d : main], complet };
+  const dd = energie ? d : main;
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte, RECRUTEUR], ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
@@ -90,18 +130,16 @@ export function construire({ r, d, main }) {
   a.dosage = !autres.length
     ? `Vous êtes ${PROFILS[main]}, d'un bout à l'autre du test.`
     : `Vous êtes d'abord ${PROFILS[main]}, avec ${part(autres[0])} ${PROFILS[autres[0]]}${autres[1] === undefined ? '' : ` et ${part(autres[1]) === part(autres[0]) ? 'de' : part(autres[1])} ${PROFILS[autres[1]]}`}.`;
-  const pris = new Set();
-  const prendre = (p) => {
-    const q = [...PRIORITE[p], ...QUESTIONS.keys()].find((i) => r[i] === p && !pris.has(i));
-    if (q === undefined) return null;
-    pris.add(q);
-    return COMMENTAIRES[q][p];
-  };
-  const [, s, t] = ordre;
-  if (n[s] > n[t] && n[s] > 0) a.facon.push(`${TEXTES[s].second} ${prendre(s)}`);
-  else if (n[s]) a.facon.push(prendre(s));
-  if (n[t]) a.facon.push(`Et il y a une réponse que j'aime beaucoup. ${prendre(t)}`);
-  while (a.facon.length < 2) a.facon.push(prendre(main));
+  const lectures = MOMENTS.map((m) => lire(r, m.q));
+  a.moments = MOMENTS.map((m, i) => {
+    const l = lectures[i];
+    // La réponse citée : la plus parlante du profil dominant, dans ce moment.
+    const cite = (p) => { const q = [...PRIORITE[p], ...m.q].find((x) => m.q.includes(x) && r[x] === p); return COMMENTAIRES[q][p]; };
+    return l.length === 1
+      ? { titre: m.titre, role: PROFILS[l[0]], texte: m.textes[l[0]], exemples: [cite(l[0])] }
+      : { titre: m.titre, role: l.map((p) => PROFILS[p]).join(' et ').replace(/^(\S+) et (\S+) et /, '$1, $2 et '), texte: `Ici, vous n'avez pas un réflexe unique : selon la situation, vous vous tournez vers ${l.map((p) => ARTICLES[p]).join(' ou ').replace(/^(.+?) ou (.+?) ou /, '$1, $2 ou ')}. Ça vous laisse du choix.`, exemples: l.slice(0, 2).map(cite) };
+  });
+  a.contraste = contraste(lectures);
   if (energie) a.energie = [ENERGIE[d], T.atouts[d]].filter(Boolean).join(' ');
   return a;
 }
