@@ -43,21 +43,33 @@ export const PRIORITE = [[11, 1, 7, 0, 9], [7, 4, 0, 9, 11], [9, 4, 6, 0, 11]];
 export const TEXTES = [
   {
     titre: 'on peut compter sur vous',
-    apporte: "Quand vous dites oui, on sait que ce sera fait. Votre direction peut avancer, et votre équipe sait où elle va.",
+    regarde: 'les engagements',
+    definition: "Le Pilier tient les engagements. Quand une décision est prise ou une date annoncée, il s'y tient, devant sa direction comme devant son équipe.",
+    apporte: "Quand vous dites oui, on sait que ce sera fait. Pour votre organisation, vous êtes quelqu'un de fiable. Pour votre équipe, vous êtes un repère : elle sait ce qu'on attend d'elle.",
+    d: 'Défendre',
+    revers: "À force de porter les décisions des autres, on finit parfois par ne plus porter les siennes. Dire à sa direction « là, mon équipe ne pourra pas » devient difficile.",
     second: "Vous avez aussi un côté Pilier : vous tenez ce que vous annoncez.",
     ouvrir: "On compte déjà sur vous pour tenir. On peut aussi compter sur vous pour dire ce que vous voyez du terrain. Un « oui, et voici ce qu'il nous faut » garde toute la valeur de votre parole. Il donne en plus à votre direction une information qu'elle n'a pas.",
     atouts: ["", "Quand on a donné sa parole, on a envie de garder le dossier près de soi. Le confier avec une date claire, c'est une autre façon de la tenir.", "Vous avez un atout : votre parole est fiable. Un non clair de votre part, on peut aussi s'appuyer dessus."],
   },
   {
     titre: 'avec vous, ça avance',
-    apporte: "Vous savez faire, et vous faites bien. Quand un dossier coince, on pense à vous. Vous passez vite de l'idée au concret.",
+    regarde: 'le travail à faire',
+    definition: "Le Bâtisseur regarde d'abord le travail à faire. Quand un dossier coince, il s'y met lui-même et il trouve comment le faire avancer.",
+    apporte: "Vous savez faire, et vous faites bien. Pour votre organisation, c'est la garantie d'un travail bien fait. Pour votre équipe, vous êtes celui ou celle qui connaît le métier, et qu'on vient voir quand on bloque.",
+    d: 'Déléguer',
+    revers: "Celui qui sait tout faire finit souvent par tout faire. Confier un dossier à un collaborateur, sans le reprendre en cours de route, devient difficile.",
     second: "Vous avez aussi un côté Bâtisseur : vous mettez volontiers la main à la pâte.",
     ouvrir: "On compte déjà sur vous pour bien faire. Vous pouvez aussi faire grandir. Ce que vous savez, quelqu'un dans votre équipe a peut-être envie de l'apprendre. Et un dossier confié, c'est du temps retrouvé pour ce que vous êtes seul à pouvoir faire.",
     atouts: ["Vous avez un atout : vous connaissez le terrain, et vos arguments sont concrets.", "Quand on fait bien quelque chose, c'est normal d'avoir envie de le garder. Le confier, c'est aussi une belle façon de transmettre ce que vous savez.", "Vous avez un atout : vous connaissez le travail. Vos remarques partent du concret, et ça aide à les entendre."],
   },
   {
     titre: 'avec vous, on se sent écouté',
-    apporte: "Avec vous, les gens peuvent parler. Vous remarquez quand quelqu'un est débordé, et vous donnez envie de travailler ensemble.",
+    regarde: 'les personnes',
+    definition: "Le Fédérateur regarde d'abord les personnes. Avant de lancer un projet, il regarde la charge de chacun et il prend le temps d'écouter.",
+    apporte: "Vous remarquez quand quelqu'un est débordé. Pour votre organisation, c'est une équipe où l'on travaille bien ensemble. Pour votre équipe, vous êtes quelqu'un à qui on peut parler.",
+    d: 'Déplaire',
+    revers: "À force de protéger le lien, on finit parfois par sacrifier le cadre. Dire non à un collaborateur, ou le recadrer, devient difficile.",
     second: "Vous avez aussi un côté Fédérateur : vous pensez à ceux qui travaillent avec vous.",
     ouvrir: "On vous fait déjà confiance. Cette confiance vous permet aussi de dire un non, ou une chose difficile à entendre. Votre équipe y gagne un cadre clair, posé par quelqu'un qui l'écoute.",
     atouts: ["Vous avez un atout : vous savez ce que vit votre équipe, et votre direction a besoin de l'entendre.", "Vous faites attention à la charge de chacun. Et parfois, un dossier confié est une marque de confiance que quelqu'un attend.", "Vous avez un atout : les gens savent que vous les respectez. Un non de votre part s'entend mieux."],
@@ -105,7 +117,7 @@ export const MOMENTS = [
     "Vous cherchez qui est disponible, qui sait, qui a un avis. Même pressé, vous pensez à plusieurs.",
   ] },
 ];
-export const ARTICLES = ['votre direction', 'le travail à faire', 'votre équipe'];
+export const ARTICLES = ['les engagements pris', 'le travail à faire', 'les personnes'];
 export const PHRASES = [
   ["« Oui, et pour y arriver, il nous faudrait… »", "« Je peux vous le rendre vendredi. Pour mercredi, il faut décaler autre chose. »", "« Avant qu'on décide, je voudrais vous dire ce que je vois du terrain. »"],
   ["« Voilà le résultat que j'attends. La méthode, c'est toi qui choisis. »", "« On en reparle jeudi. D'ici là, c'est toi qui as la main. »", "« Et toi, qu'est-ce que tu proposes ? »"],
@@ -132,11 +144,11 @@ export function construire({ r, d, main }) {
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
   const dd = energie ? d : main;
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte, RECRUTEUR], ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte, RECRUTEUR], definition: T.definition, d: T.d, revers: T.revers, ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
-  a.parts = ordre.map((p) => ({ nom: PROFILS[p], n: n[p] }));
+  a.parts = ordre.map((p) => ({ nom: PROFILS[p], regarde: TEXTES[p].regarde, n: n[p] }));
   const part = (p) => (n[p] >= 3 ? 'une belle part de' : 'une touche de');
   const autres = ordre.slice(1).filter((p) => n[p]);
   a.dosage = !autres.length
@@ -149,9 +161,9 @@ export function construire({ r, d, main }) {
     const cite = (p) => { const q = [...PRIORITE[p], ...m.q].find((x) => m.q.includes(x) && r[x] === p); return COMMENTAIRES[q][p]; };
     return l.length === 1
       ? { titre: m.titre, role: PROFILS[l[0]], texte: m.textes[l[0]], exemples: [cite(l[0])] }
-      : { titre: m.titre, role: l.map((p) => PROFILS[p]).join(' et ').replace(/^(\S+) et (\S+) et /, '$1, $2 et '), texte: `Ici, vous n'avez pas un réflexe unique : selon la situation, vous vous tournez vers ${l.map((p) => ARTICLES[p]).join(' ou ').replace(/^(.+?) ou (.+?) ou /, '$1, $2 ou ')}. Ça vous laisse du choix.`, exemples: l.slice(0, 2).map(cite) };
+      : { titre: m.titre, role: l.map((p) => PROFILS[p]).join(' et ').replace(/^(\S+) et (\S+) et /, '$1, $2 et '), texte: `Ici, vous n'avez pas un réflexe unique : selon la situation, vous regardez d'abord ${l.map((p) => ARTICLES[p]).join(' ou ').replace(/^(.+?) ou (.+?) ou /, '$1, $2 ou ')}. Ça vous laisse du choix.`, exemples: l.slice(0, 2).map(cite) };
   });
   a.contraste = contraste(lectures);
-  if (energie) a.energie = [ENERGIE[d], T.atouts[d]].filter(Boolean).join(' ');
+  if (energie) a.energie = [ENERGIE[d], T.atouts[d], d === main ? '' : "C'est donc par là que je vous propose de commencer."].filter(Boolean).join(' ');
   return a;
 }

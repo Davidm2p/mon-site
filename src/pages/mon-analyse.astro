@@ -32,7 +32,11 @@ import { RESERVATION } from '../data/analyse.js';
     .page #dosage { margin: 1.5rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid rgba(52,58,54,.25); }
     #parts { list-style: none; margin: 0; padding: 0; }
     #parts li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: center; gap: .75rem; font-size: .95rem; margin-top: .5rem; }
-    #parts li:first-child { font-weight: 700; }
+    .page #definition { margin: .75rem 0 0; }
+    .page .cle { margin: 0; font-size: .95rem; }
+    #parts .regarde { grid-column: 2; font-size: .9rem; margin-top: -.45rem; } #parts li:first-child .nom { font-weight: 700; }
+    .revers { background: #fff; border-top: 4px solid var(--ocre); border-radius: 14px; padding: 1.5rem; margin-top: 2.25rem; }
+    .page .revers h2 { margin-top: 0; } .page #d { font: 700 1.9rem/1.2 'Montserrat', sans-serif; color: var(--encre); margin: 0 0 .5rem; } .page .revers p:last-child, .page #revers:has(+ [hidden]) { margin-bottom: 0; }
     .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.6); overflow: hidden; }
     .barre i { display: block; height: 100%; border-radius: 50px; background: #5f7b68; }
     #parts li:first-child .barre i { background: var(--ocre-h); }
@@ -59,7 +63,7 @@ import { RESERVATION } from '../data/analyse.js';
       body > footer, #back-to-top { display: none !important; }
       .ecran { display: none !important; } .imprime { display: block; }
       .portrait { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem 1.4rem; break-inside: avoid; }
-      .carte { border: 1px solid #bbb; } .carte, .ligne, .moment, .contraste, .phrases-bloc, #phrases li { break-inside: avoid; } .moment { border: 1px solid #ccc; } .contraste { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h3 { break-after: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
+      .carte, .revers { border: 1px solid #bbb; } .carte, .revers, .ligne, .moment, .contraste, .phrases-bloc, #phrases li { break-inside: avoid; } .moment { border: 1px solid #ccc; } .contraste { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h3 { break-after: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
       .ligne { border-bottom: 1px solid #999; height: 3.2rem; margin-bottom: .8rem; font-weight: 600; }
     }
     </style>
@@ -71,13 +75,19 @@ import { RESERVATION } from '../data/analyse.js';
     <header class="portrait">
       <h1><span id="vous"></span> <strong id="profil"></strong></h1>
       <p id="titre"></p>
-      <div id="dosage-bloc"><p id="dosage"></p><ul id="parts"></ul></div>
+      <p id="definition"></p>
+      <div id="dosage-bloc"><p id="dosage"></p><p class="cle">Ce que chaque profil regarde en premier :</p><ul id="parts"></ul></div>
     </header>
     <aside id="incomplet" class="carte ecran" hidden>
       <h2>Votre analyse complète</h2>
       <p>Vous lisez ici la présentation de votre profil. Votre analyse complète, avec vos réponses, se trouve sur l'appareil où vous avez fait le test : ouvrez-y le lien du mail.</p>
     </aside>
     <h2>Ce que vous apportez</h2><div id="apporte"></div>
+    <section class="revers"><h2>Le revers de votre force</h2>
+      <p>Toute force a un revers. Le vôtre a un nom, et il se repère.</p>
+      <p id="d"></p><p id="revers"></p>
+      <p id="passage">Ce n'est pas écrit d'avance. Regardons d'abord comment vous faites, d'après vos réponses.</p>
+    </section>
     <section id="moments-bloc"><h2>Vos réponses, relues ensemble</h2>
       <p>J'ai regroupé les 12 situations en trois moments de votre rôle. Vous n'y répondez pas forcément de la même façon.</p>
       <div id="moments"></div>
@@ -134,14 +144,15 @@ import { RESERVATION } from '../data/analyse.js';
     const avec = (t) => (prenom ? `${prenom}, ${t}` : t[0].toUpperCase() + t.slice(1));
     $('vous').textContent = avec('vous êtes un manager'); $('profil').textContent = a.profil;
     $('titre').textContent = `${a.titre[0].toUpperCase()}${a.titre.slice(1)}.`;
+    const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
+    $('definition').textContent = a.definition; $('d').textContent = a.d; $('revers').textContent = a.revers; $('passage').hidden = !a.complet;
     $('dosage').textContent = a.dosage; $('dosage-bloc').hidden = !a.dosage;
-    $('parts').replaceChildren(...a.parts.filter((p) => p.n).map((p) => {
+    $('parts').replaceChildren(...a.parts.map((p) => {
       const li = document.createElement('li'), b = document.createElement('span'), r = document.createElement('i');
       b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponses sur 12`);
-      r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(p.nom, b);
+      r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(el('span', p.nom, 'nom'), b, el('span', p.regarde, 'regarde'));
       return li;
     }));
-    const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
     $('incomplet').hidden = a.complet;
     $('lien-bloc').hidden = $('lien-pdf').hidden = !a.complet;
     if (a.complet) {
