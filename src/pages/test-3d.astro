@@ -261,7 +261,7 @@ const SITE_DESCRIPTION = "12 situations de manager, deux minutes, et vous receve
       .diag-popup .diag-champ { display: block; border: 1px solid #d9dbdf; border-radius: 6px; padding: .3rem .6rem; color: #6f747d; }
       .diag-popup .diag-champ + .diag-champ { margin-top: .35rem; }
       .diag-popup .diag-accord { display: flex; gap: .6rem; align-items: flex-start; border: 2px solid #c99762; border-radius: 6px; padding: .45rem .6rem; }
-      .diag-popup .diag-coche { flex: none; width: 1.1rem; height: 1.1rem; border-radius: 3px; background: #535861; color: #fff; display: flex; align-items: center; justify-content: center; }
+      .diag-popup .diag-coche { flex: none; width: 1.1rem; height: 1.1rem; border: 1.5px solid #535861; border-radius: 3px; background: #fff; box-sizing: border-box; }
       .diag-popup .diag-valider { background: #c99762; color: #1f2329; border-radius: 6px; padding: .4rem; text-align: center; font-weight: 600; }
     </style>
   </head>
@@ -294,10 +294,10 @@ const SITE_DESCRIPTION = "12 situations de manager, deux minutes, et vous receve
               <p id="diag-popup-titre" class="diag-popup-titre">Votre analyse est prête.</p>
               <p>Sur la page suivante :</p>
               <ol class="diag-etapes">
-                <li><strong>Indiquez votre nom et votre e-mail</strong>
+                <li><strong>Indiquez votre prénom, votre nom et votre e-mail</strong>
                   <div class="diag-apercu" aria-hidden="true"><span class="diag-champ">Marie Dupont</span><span class="diag-champ">vous@exemple.com</span></div></li>
-                <li><strong>Cochez la case pour recevoir aussi la suite (facultatif)</strong>
-                  <div class="diag-apercu diag-accord" aria-hidden="true"><span class="diag-coche">✓</span><span>J'accepte de recevoir les emails de M²P Coaching &amp; Développement…</span></div></li>
+                <li><strong>Cochez la case si vous voulez aussi la suite</strong>
+                  <div class="diag-apercu diag-accord" aria-hidden="true"><span class="diag-coche"></span><span>J'accepte de recevoir des mails de M²P Coaching &amp; Développement : conseils et présentation des accompagnements. Désinscription en un clic à tout moment.</span></div></li>
                 <li><strong>Validez</strong>
                   <div class="diag-apercu diag-valider" aria-hidden="true">Recevoir mon analyse</div></li>
               </ol>
