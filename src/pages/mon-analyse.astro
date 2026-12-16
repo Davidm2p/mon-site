@@ -1,33 +1,59 @@
 ---
-import Essai from '../layouts/EssaiParcours.astro';
+// Analyse personnalisée, ouverte depuis le lien du mail 1. Hors Google et hors menu.
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import { RESERVATION } from '../data/analyse.js';
 ---
-<Essai titre="Votre analyse · M²P Coaching & Développement">
-  <style is:global>
-    .portrait { background: var(--anthracite); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
-    .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: #f0cfa6; }
-    .portrait h1 { margin: 0; color: #fff; font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
-    #dosage { margin: 1rem 0 1.25rem; }
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <BaseHead title="Votre analyse | M²P" description="Votre analyse personnalisée de manager." />
+    <meta name="robots" content="noindex, nofollow" />
+    <style is:global>
+    :root { --fond: #F4F1EA; --anthracite: #535861; --sage: #7F9B88; --the: #A8B8A2; --ocre: #C99763; --ocre-h: #b07d45; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Inter', sans-serif; font-size: 1.05rem; background: var(--fond); color: var(--anthracite); }
+    .page { max-width: 700px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+    .page h1, .page h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; line-height: 1.25; }
+    .page h2 { font-size: 1.25rem; margin: 2.25rem 0 .5rem; color: var(--anthracite); }
+    .page p { margin: 0 0 1rem; }
+    .logo { display: block; width: 130px; height: auto; border-radius: 0; }
+    .btn { display: block; width: 100%; padding: 1rem 1.5rem; border: 0; border-radius: .5rem; background: var(--ocre); color: #fff; font: 700 1.1rem 'Inter', sans-serif; text-align: center; text-decoration: none; cursor: pointer; transition: background .2s; }
+    .btn:hover { background: var(--ocre-h); color: #fff; }
+    .btn-2 { background: transparent; color: var(--anthracite); border: 2px solid var(--sage); }
+    .btn-2:hover { background: #fff; color: var(--anthracite); }
+    .page :focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+    .portrait { border: 0; background: var(--anthracite); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin: 1.5rem 0 0; }
+    .page .portrait .sur { margin: 0 0 .25rem; font-weight: 600; color: var(--fond); }
+    .page .portrait h1 { margin: 0; color: #fff; font-size: clamp(1.7rem, 6vw, 2.2rem); text-wrap: balance; }
+    .page #dosage { margin: 1rem 0 1.25rem; }
     #parts { list-style: none; margin: 0; padding: 0; }
     #parts li { display: grid; grid-template-columns: 6.2rem 1fr; align-items: center; gap: .75rem; font-size: .95rem; margin-top: .5rem; }
     #parts li:first-child { font-weight: 700; }
     .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.16); overflow: hidden; }
-    .barre i { display: block; height: 100%; border-radius: 50px; background: #A8B8A2; }
-    #parts li:first-child .barre i { background: #dba970; }
-    .carte { background: #fff; border-radius: 14px; padding: 1.25rem 1.5rem; margin: 2.25rem 0; }
-    .carte h2 { margin-top: 0; } .carte p:last-child { margin-bottom: 0; }
+    .barre i { display: block; height: 100%; border-radius: 50px; background: var(--the); }
+    #parts li:first-child .barre i { background: var(--ocre); }
+    .carte { background: #fff; border-top: 4px solid var(--ocre); border-radius: 14px; padding: 1.25rem 1.5rem; margin: 2.25rem 0; }
+    .page .carte h2 { margin-top: 0; } .carte p:last-child { margin-bottom: 0; }
     .garder { margin-top: 2rem; }
     .imprime { display: none; }
     @media print {
       @page { margin: 18mm; }
       body { background: #fff; font-size: 11pt; line-height: 1.5; }
-      main { max-width: none; padding: 0; }
+      .page { max-width: none; padding: 0; }
+      body > footer, #back-to-top { display: none !important; }
       .ecran { display: none !important; } .imprime { display: block; }
       .portrait { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem 1.4rem; break-inside: avoid; }
       .carte { border: 1px solid #bbb; } .carte, .ligne { break-inside: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
       .ligne { border-bottom: 1px solid #999; height: 3.2rem; margin-bottom: .8rem; font-weight: 600; }
     }
-  </style>
+    </style>
+  </head>
+  <body>
+    <main><div class="page">
+      <img class="logo" src="/logo.png" alt="M²P Coaching & Développement" />
   <article id="analyse" hidden>
     <header class="portrait">
       <p class="sur" id="profil"></p>
@@ -53,14 +79,17 @@ import { RESERVATION } from '../data/analyse.js';
       <p>David Delord · Coach professionnel certifié · M²P Coaching & Développement</p>
     </div>
   </article>
-</Essai>
+    </div></main>
+    <Footer />
+  </body>
+</html>
 <script>
   import { construire, CLE, SLUGS } from '../data/analyse.js';
   const $ = (id) => document.getElementById(id);
   // Le lien du mail porte le profil et le prénom après le #, qui n'est jamais envoyé au serveur.
   const lien = new URLSearchParams(location.hash.slice(1));
   const main = SLUGS.indexOf(lien.get('profil') || '');
-  if (main < 0) location.replace('/essai-test');
+  if (main < 0) location.replace('/test-3d');
   else {
     let prenom = (lien.get('prenom') || '').trim().slice(0, 40);
     if (/[{}<>]/.test(prenom)) prenom = '';

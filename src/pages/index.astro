@@ -331,14 +331,14 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
       <section class="diagnostic" id="test-3d">
         <div class="container">
           <p class="eyebrow-ocre">Le test M²P</p>
-          <h2 class="diag-h2">Quel manager êtes-vous ? Pilier, Bâtisseur ou Fédérateur.<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">12 situations de manager, deux minutes.</span></h2>
+          <h2 class="diag-h2">Quel manager êtes-vous ?<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">13 questions, deux minutes.</span></h2>
           <div class="diag-wrap">
             <div class="diag-progress-row">
               <div class="diag-track"><div id="diag-bar"></div></div>
               <p id="diag-num" class="diag-step"></p>
             </div>
             <p id="diag-question" class="diag-question"></p>
-            <p id="diag-consigne" class="diag-consigne">Choisissez la réponse qui vous ressemble le plus. Les trois décrivent une force : il n'y a pas de mauvaise réponse.</p>
+            <p id="diag-consigne" class="diag-consigne">Pensez à la dernière fois que c'est arrivé. Qu'avez-vous fait en premier ?</p>
             <div id="diag-options" class="diag-options"></div>
             <div class="diag-nav" id="diag-nav">
               <button id="diag-back" class="btn-retour" onclick="diagBack()" style="display:none">Retour</button>
@@ -463,152 +463,5 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
 </html>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  var Q = [
-    { q: "Ce que votre équipe dirait de vous en premier :", opts: [
-      { t: "« On sait qu'il tient ses engagements. »", s: [5, 0, 0] },
-      { t: "« Quand ça coince, on va le voir. »", s: [0, 5, 0] },
-      { t: "« Avec lui, on se sent écouté. »", s: [0, 0, 5] }
-    ]},
-    { q: "Ce que votre N+1 apprécie le plus chez vous :", opts: [
-      { t: "Il peut compter sur moi pour porter ses décisions.", s: [5, 0, 0] },
-      { t: "La qualité du travail qui sort de mon service.", s: [0, 5, 0] },
-      { t: "Le bon climat dans mon équipe.", s: [0, 0, 5] }
-    ]},
-    { q: "En réunion de direction, on fixe à votre équipe un objectif ambitieux :", opts: [
-      { t: "Je m'engage : la direction peut compter sur mon service.", s: [5, 0, 0] },
-      { t: "Je vois déjà comment m'organiser pour l'atteindre.", s: [0, 5, 0] },
-      { t: "Je pense à la façon de l'annoncer pour que l'équipe l'accueille bien.", s: [0, 0, 5] }
-    ]},
-    { q: "Un dossier urgent arrive, avec un délai serré :", opts: [
-      { t: "J'accepte le délai : c'est là qu'on voit sur qui compter.", s: [5, 0, 0] },
-      { t: "Je le prends en main : je sais comment le traiter.", s: [0, 5, 0] },
-      { t: "Je le répartis en veillant à ne surcharger personne.", s: [0, 0, 5] }
-    ]},
-    { q: "Un projet transverse est lancé, et votre service doit y contribuer :", opts: [
-      { t: "Mon service répond présent, sans discuter la charge.", s: [5, 0, 0] },
-      { t: "Je m'y implique moi-même : c'est un sujet que je maîtrise.", s: [0, 5, 0] },
-      { t: "Je veille d'abord à ce que l'équipe ne se sente pas débordée.", s: [0, 0, 5] }
-    ]},
-    { q: "Un collaborateur ne tient pas ses engagements depuis plusieurs semaines :", opts: [
-      { t: "Je fais en sorte que le service tienne quand même ses délais.", s: [5, 0, 0] },
-      { t: "Je l'aide en reprenant une partie de son travail.", s: [0, 5, 0] },
-      { t: "Je prends le temps de comprendre ce qu'il traverse.", s: [0, 0, 5] }
-    ]},
-    { q: "Votre N+1 prend une décision que vous ne partagez pas :", opts: [
-      { t: "Je la porte devant mon équipe : c'est mon rôle.", s: [5, 0, 0] },
-      { t: "Je cherche comment la faire fonctionner sur le terrain.", s: [0, 5, 0] },
-      { t: "Je pense à ce qu'elle va changer pour chacun.", s: [0, 0, 5] }
-    ]},
-    { q: "Vous confiez un dossier que vous maîtrisez mieux que personne :", opts: [
-      { t: "Je m'assure que l'échéance promise sera tenue.", s: [5, 0, 0] },
-      { t: "Je transmets ma méthode, étape par étape.", s: [0, 5, 0] },
-      { t: "Je choisis la personne qu'il fera grandir.", s: [0, 0, 5] }
-    ]},
-    { q: "Vous devez refuser une demande à quelqu'un que vous appréciez :", opts: [
-      { t: "Je rappelle le cadre fixé par l'entreprise.", s: [5, 0, 0] },
-      { t: "Je lui trouve une autre solution.", s: [0, 5, 0] },
-      { t: "Je prends le temps de l'écouter et d'expliquer.", s: [0, 0, 5] }
-    ]},
-    { q: "À votre entretien annuel, ce que vous mettez en avant :", opts: [
-      { t: "Les objectifs tenus, même quand c'était difficile.", s: [5, 0, 0] },
-      { t: "Les dossiers complexes que j'ai fait aboutir.", s: [0, 5, 0] },
-      { t: "La cohésion et les progrès de mon équipe.", s: [0, 0, 5] }
-    ]},
-    { q: "Deux collaborateurs s'opposent sur la façon de travailler :", opts: [
-      { t: "Je rappelle l'objectif sur lequel nous sommes engagés.", s: [5, 0, 0] },
-      { t: "Je regarde le sujet et je propose une méthode.", s: [0, 5, 0] },
-      { t: "Je les réunis pour que chacun soit entendu.", s: [0, 0, 5] }
-    ]},
-    { q: "Le vendredi soir, ce qui vous rend fier de votre semaine :", opts: [
-      { t: "Le service a tenu tous ses engagements.", s: [5, 0, 0] },
-      { t: "Les dossiers difficiles que j'ai réglés.", s: [0, 5, 0] },
-      { t: "L'ambiance dans l'équipe.", s: [0, 0, 5] }
-    ]}
-  ];
-  var P = [
-    { tag: "Pilier", d: "defendre", campagne: "pilier" },
-    { tag: "Bâtisseur", d: "deleguer", campagne: "batisseur" },
-    { tag: "Fédérateur", d: "deplaire", campagne: "federateur" }
-  ];
-  var cur=0, sc=[0,0,0], ans=Q.map(function() { return -1; }), ordre=[];
-  // Départage : affiché seulement en cas d'égalité, avec les seuls profils à égalité.
-  var N = Q.length;
-  var DEPARTAGE = ["On peut compter sur moi.", "Je sais faire avancer les dossiers.", "Avec moi, chacun se sent écouté."];
-  function enTete() { var m = Math.max.apply(null, sc); return [0, 1, 2].filter(function(i) { return sc[i] === m; }); }
-  function melange(t) { for (var k = t.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = t[k]; t[k] = t[j]; t[j] = x; } return t; }
-
-  function el(id){ return document.getElementById(id); }
-  function render() {
-    var q = Q[cur];
-    el('diag-num').textContent = cur < N ? 'Situation '+(cur+1)+' sur '+N : 'Dernière étape';
-    el('diag-question').textContent = q.q;
-    el('diag-bar').style.width = (Math.min(cur, N-0.5)/N*100)+'%';
-    var box = el('diag-options');
-    box.innerHTML = '';
-    if (!ordre[cur]) { ordre[cur] = melange(q.opts.map(function(_, k) { return k; })); }
-    ordre[cur].forEach(function(i, pos) {
-      var o = q.opts[i];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.k = i;
-      btn.className = 'diag-opt' + (ans[cur]===i ? ' active' : '');
-      var n = document.createElement('span'); n.className = 'opt-num'; n.textContent = pos+1;
-      var t = document.createElement('span'); t.className = 'opt-txt'; t.textContent = o.t;
-      btn.appendChild(n); btn.appendChild(t);
-      btn.onclick = function() { pick(i); };
-      box.appendChild(btn);
-    });
-    var next = el('diag-next');
-    next.disabled = ans[cur] < 0;
-    next.textContent = cur === N ? 'Recevoir mon analyse' : cur === N-1 ? 'Terminer' : 'Continuer';
-    el('diag-back').style.display = cur > 0 ? 'inline-block' : 'none';
-    el('diag-result').style.display = 'none';
-    box.style.display = 'flex';
-    el('diag-nav').style.display = 'flex';
-    el('diag-question').style.display = 'block'; el('diag-consigne').style.display = cur < N ? 'block' : 'none';
-    el('diag-num').style.display = 'block';
-    el('diag-bar').parentElement.parentElement.style.display = 'flex';
-  }
-  function pick(i) {
-    ans[cur] = i;
-    document.querySelectorAll('.diag-opt').forEach(function(b, idx) { b.classList.toggle('active', Number(b.dataset.k) === i); });
-    el('diag-next').disabled = false;
-  }
-  window.diagNext = function() {
-    if (ans[cur] < 0) return;
-    Q[cur].opts[ans[cur]].s.forEach(function(v, i) { sc[i] += v; });
-    if (cur < N-1) { cur++; render(); return; }
-    var egaux = enTete();
-    if (cur === N-1 && egaux.length > 1) {
-      Q[N] = { q: "Une dernière, pour affiner votre analyse. Si vous ne deviez garder qu'une phrase sur vous :", opts: egaux.map(function(i) { var p = [0, 0, 0]; p[i] = 5; return { t: DEPARTAGE[i], s: p }; }) };
-      ans[N] = -1; ordre[N] = null; cur++; render(); return;
-    }
-    showResult();
-  };
-  window.diagBack = function() {
-    if (cur === 0) return;
-    Q[cur-1].opts[ans[cur-1]].s.forEach(function(v, i) { sc[i] -= v; });
-    cur--; render();
-  };
-  function showResult() {
-    // Pas de résultat à l'écran : on envoie directement vers la page « Recevez votre analyse personnalisée ».
-    el('diag-bar').style.width = '100%';
-    var p = P[enTete()[0]];
-    var url = 'https://portail.m2p-coaching.fr/analyse-' + p.d + '?utm_source=site&utm_medium=test-3d&utm_campaign=' + p.campagne;
-    if (window.gtag) { gtag('event', 'test_3d_resultat', { d_dominant: p.tag, departage: cur === N ? 'oui' : 'non' }); }
-    el('diag-link').href = url;
-    el('diag-options').style.display = 'none';
-    el('diag-nav').style.display = 'none';
-    el('diag-question').style.display = 'none'; el('diag-consigne').style.display = 'none';
-    el('diag-num').style.display = 'none';
-    el('diag-bar').parentElement.parentElement.style.display = 'none';
-    el('diag-result').style.display = 'block';
-    // Pop-up : montre les étapes du formulaire avant la page d'envoi.
-    var pop = el('diag-popup');
-    el('diag-rouvrir').onclick = function() { pop.showModal(); };
-    pop.showModal();
-  }
-  render();
-});
+  import '../scripts/test-manager.js';
 </script>
