@@ -75,7 +75,6 @@ export const TEXTES = [
     atouts: ["Vous avez un atout : vous savez ce que vit votre équipe, et votre direction a besoin de l'entendre.", "Vous faites attention à la charge de chacun. Et parfois, un dossier confié est une marque de confiance que quelqu'un attend.", "Vous avez un atout : les gens savent que vous les respectez. Un non de votre part s'entend mieux."],
   },
 ];
-export const RECRUTEUR = "Quand je recrutais, j'étais toujours content de rencontrer quelqu'un comme ça. Aucun CV ne le montre vraiment.";
 export const ENERGIE = [
   "Vous avez répondu que dire votre désaccord vous demande de l'énergie. On est nombreux dans ce cas, moi le premier. J'ai longtemps été le bon soldat. J'ai obtenu les choses quand j'ai commencé à les demander.",
   "Vous avez répondu que confier un dossier vous demande de l'énergie. On est nombreux dans ce cas.",
@@ -144,7 +143,7 @@ export function construire({ r, d, main }) {
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
   const dd = energie ? d : main;
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte, RECRUTEUR], definition: T.definition, d: T.d, revers: T.revers, ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
