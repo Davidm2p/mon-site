@@ -245,6 +245,16 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
       .diag-popup::backdrop { background: rgba(50,54,61,.6); }
       .diag-popup p { margin: 0 0 1rem; }
       .diag-popup .diag-popup-titre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.35rem; }
+      .diag-popup .diag-etapes { list-style: none; counter-reset: etape; margin: 0 0 1.25rem; padding: 1rem; border: 1px solid #d9dbdf; border-radius: 10px; text-align: left; font-size: .95rem; line-height: 1.4; }
+      .diag-popup .diag-etapes li { counter-increment: etape; position: relative; padding-left: 2.4rem; margin: 0; }
+      .diag-popup .diag-etapes li + li { margin-top: .9rem; }
+      .diag-popup .diag-etapes li::before { content: counter(etape); position: absolute; left: 0; top: -.15rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #535861; color: #fff; font-size: .85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+      .diag-popup .diag-apercu { margin-top: .4rem; font-size: .8rem; pointer-events: none; }
+      .diag-popup .diag-champ { display: block; border: 1px solid #d9dbdf; border-radius: 6px; padding: .3rem .6rem; color: #6f747d; }
+      .diag-popup .diag-champ + .diag-champ { margin-top: .35rem; }
+      .diag-popup .diag-accord { display: flex; gap: .6rem; align-items: flex-start; border: 2px solid #c99762; border-radius: 6px; padding: .45rem .6rem; }
+      .diag-popup .diag-coche { flex: none; width: 1.1rem; height: 1.1rem; border-radius: 3px; background: #535861; color: #fff; display: flex; align-items: center; justify-content: center; }
+      .diag-popup .diag-valider { background: #c99762; color: #1f2329; border-radius: 6px; padding: .4rem; text-align: center; font-weight: 600; }
     </style>
   </head>
   <body>
@@ -340,9 +350,16 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
             </div>
             <dialog id="diag-popup" class="diag-popup" aria-labelledby="diag-popup-titre">
               <p id="diag-popup-titre" class="diag-popup-titre">Votre analyse est prête.</p>
-              <p>Sur la page suivante, indiquez votre e-mail et <strong>cochez la case d'accord</strong>.</p>
-              <p><strong>Si vous ne cochez pas la case, vous ne recevrez pas votre résultat.</strong></p>
-              <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">J'ai compris, je continue</a>
+              <p>Sur la page suivante :</p>
+              <ol class="diag-etapes">
+                <li><strong>Indiquez votre nom et votre e-mail</strong>
+                  <div class="diag-apercu" aria-hidden="true"><span class="diag-champ">Marie Dupont</span><span class="diag-champ">vous@exemple.com</span></div></li>
+                <li><strong>Cochez la case pour recevoir aussi la suite (facultatif)</strong>
+                  <div class="diag-apercu diag-accord" aria-hidden="true"><span class="diag-coche">✓</span><span>J'accepte de recevoir les emails de M²P Coaching &amp; Développement…</span></div></li>
+                <li><strong>Validez</strong>
+                  <div class="diag-apercu diag-valider" aria-hidden="true">Recevoir mon analyse</div></li>
+              </ol>
+              <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">Continuer</a>
             </dialog>
           </div>
         </div>
@@ -587,7 +604,7 @@ document.addEventListener('DOMContentLoaded', function() {
     el('diag-num').style.display = 'none';
     el('diag-bar').parentElement.parentElement.style.display = 'none';
     el('diag-result').style.display = 'block';
-    // Pop-up : rappelle la case d'accord avant la page d'envoi.
+    // Pop-up : montre les étapes du formulaire avant la page d'envoi.
     var pop = el('diag-popup');
     el('diag-rouvrir').onclick = function() { pop.showModal(); };
     pop.showModal();
