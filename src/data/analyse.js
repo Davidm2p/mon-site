@@ -75,6 +75,12 @@ export const TEXTES = [
     atouts: ["Vous avez un atout : vous savez ce que vit votre équipe, et votre direction a besoin de l'entendre.", "Vous faites attention à la charge de chacun. Et parfois, un dossier confié est une marque de confiance que quelqu'un attend.", "Vous avez un atout : les gens savent que vous les respectez. Un non de votre part s'entend mieux."],
   },
 ];
+// Profil net (8 réponses sur 12 et plus) : ce que le réflexe apporte, et comment le revers se voit.
+export const NET = [
+  "C'est ce qui vous rend si fiable. C'est aussi comme ça qu'on dit oui avant d'avoir regardé ce que ça demande à l'équipe.",
+  "C'est ce qui vous rend si efficace. C'est aussi comme ça qu'un dossier arrive sur votre bureau sans que personne vous l'ait demandé.",
+  "C'est ce qui donne envie de vous parler. C'est aussi comme ça qu'on répond « on verra », alors que la réponse est non.",
+];
 export const ENERGIE = [
   "Vous avez répondu que dire votre désaccord vous demande de l'énergie. On est nombreux dans ce cas, moi le premier. J'ai longtemps été le bon soldat. J'ai obtenu les choses quand j'ai commencé à les demander.",
   "Vous avez répondu que confier un dossier vous demande de l'énergie. On est nombreux dans ce cas.",
@@ -143,7 +149,7 @@ export function construire({ r, d, main }) {
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
   const dd = energie ? d : main;
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, net: '', ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
@@ -151,8 +157,10 @@ export function construire({ r, d, main }) {
   const part = (p) => (n[p] >= 3 ? 'une belle part de' : 'une touche de');
   const autres = ordre.slice(1).filter((p) => n[p]);
   a.dosage = !autres.length
-    ? `Vous êtes ${PROFILS[main]}, d'un bout à l'autre du test.`
+    ? `Vous êtes ${PROFILS[main]}, d'un bout à l'autre du test : 12 réponses sur 12.`
+    : n[main] >= 8 ? `Vous êtes ${PROFILS[main]}, et nettement : ${n[main]} réponses sur 12.`
     : `Vous êtes d'abord ${PROFILS[main]}, avec ${part(autres[0])} ${PROFILS[autres[0]]}${autres[1] === undefined ? '' : ` et ${part(autres[1]) === part(autres[0]) ? 'de' : part(autres[1])} ${PROFILS[autres[1]]}`}.`;
+  if (n[main] >= 8) a.net = `Chez vous, ce réflexe arrive ${n[main] === 12 ? 'à chaque fois' : n[main] >= 10 ? 'presque à chaque fois' : 'souvent'}. ${NET[main]}`;
   const lectures = MOMENTS.map((m) => lire(r, m.q));
   a.moments = MOMENTS.map((m, i) => {
     const l = lectures[i];

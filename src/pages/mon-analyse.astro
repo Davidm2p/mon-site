@@ -36,7 +36,7 @@ import { RESERVATION } from '../data/analyse.js';
     .page .cle { margin: 0; font-size: .95rem; }
     #parts .regarde { grid-column: 2; font-size: .9rem; margin-top: -.45rem; } #parts li:first-child .nom { font-weight: 700; }
     .revers { background: #fff; border-top: 4px solid var(--ocre); border-radius: 14px; padding: 1.5rem; margin-top: 2.25rem; }
-    .page .revers h2 { margin-top: 0; } .page #d { font: 700 1.9rem/1.2 'Montserrat', sans-serif; color: var(--encre); margin: 0 0 .5rem; } .page .revers p:last-child, .page #revers:has(+ [hidden]) { margin-bottom: 0; }
+    .page .revers h2 { margin-top: 0; } .page #d { font: 700 1.9rem/1.2 'Montserrat', sans-serif; color: var(--encre); margin: 0 0 .5rem; } .page .revers p:last-child, .page #revers:has(~ #passage[hidden]) { margin-bottom: 0; }
     .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.6); overflow: hidden; }
     .barre i { display: block; height: 100%; border-radius: 50px; background: #5f7b68; }
     #parts li:first-child .barre i { background: var(--ocre-h); }
@@ -85,7 +85,7 @@ import { RESERVATION } from '../data/analyse.js';
     <h2>Ce que vous apportez</h2><div id="apporte"></div>
     <section class="revers"><h2>Le revers de votre force</h2>
       <p>Toute force a un revers. Le vôtre a un nom, et il se repère.</p>
-      <p id="d"></p><p id="revers"></p>
+      <p id="d"></p><p id="revers"></p><p id="net"></p>
       <p id="passage">Ce n'est pas écrit d'avance. Regardons d'abord comment vous faites, d'après vos réponses.</p>
     </section>
     <section id="moments-bloc"><h2>Vos réponses, relues ensemble</h2>
@@ -145,11 +145,11 @@ import { RESERVATION } from '../data/analyse.js';
     $('vous').textContent = avec('vous êtes un manager'); $('profil').textContent = a.profil;
     $('titre').textContent = `${a.titre[0].toUpperCase()}${a.titre.slice(1)}.`;
     const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
-    $('definition').textContent = a.definition; $('d').textContent = a.d; $('revers').textContent = a.revers; $('passage').hidden = !a.complet;
+    $('definition').textContent = a.definition; $('d').textContent = a.d; $('revers').textContent = a.revers; $('net').textContent = a.net; $('net').hidden = !a.net; $('passage').hidden = !a.complet;
     $('dosage').textContent = a.dosage; $('dosage-bloc').hidden = !a.dosage;
     $('parts').replaceChildren(...a.parts.map((p) => {
       const li = document.createElement('li'), b = document.createElement('span'), r = document.createElement('i');
-      b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponses sur 12`);
+      b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponse${p.n > 1 ? 's' : ''} sur 12`);
       r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(el('span', p.nom, 'nom'), b, el('span', p.regarde, 'regarde'));
       return li;
     }));
