@@ -12,10 +12,26 @@ import Essai from '../layouts/EssaiParcours.astro';
     label { display: flex; gap: .8rem; align-items: center; background: #fff; border: 2px solid #C8C3BA; border-radius: 12px; padding: .9rem 1rem; margin-bottom: .6rem; cursor: pointer; line-height: 1.4; }
     label:has(:checked) { border-color: var(--ocre-h); background: #FDF0E0; }
     input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: #8f6230; }
+    .champ { display: block; border: 0; background: none; padding: 0; font-weight: 600; }
+    .champ input { display: block; width: 100%; height: auto; margin-top: .3rem; padding: .8rem 1rem; border: 2px solid #b9b3a8; border-radius: 8px; font: inherit; font-weight: 400; background: #fff; }
+    .essai { font-size: .85rem; font-style: italic; margin-top: 1rem; }
+    .diag-popup { border: 0; border-radius: 14px; padding: 2rem 1.75rem 1.75rem; max-width: 440px; width: calc(100% - 2.5rem); margin: auto; background: #fff; color: #535861; font-family: 'Inter', sans-serif; line-height: 1.6; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .diag-popup::backdrop { background: rgba(50,54,61,.6); }
+    .diag-popup p { margin: 0 0 1rem; }
+    .diag-popup .diag-popup-titre { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.35rem; }
+    .diag-popup .diag-etapes { list-style: none; counter-reset: etape; margin: 0 0 1.25rem; padding: 1rem; border: 1px solid #d9dbdf; border-radius: 10px; text-align: left; font-size: .95rem; line-height: 1.4; }
+    .diag-popup .diag-etapes li { counter-increment: etape; position: relative; padding-left: 2.4rem; margin: 0; }
+    .diag-popup .diag-etapes li + li { margin-top: .9rem; }
+    .diag-popup .diag-etapes li::before { content: counter(etape); position: absolute; left: 0; top: -.15rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #535861; color: #fff; font-size: .85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+    .diag-popup .diag-apercu { margin-top: .4rem; font-size: .8rem; pointer-events: none; }
+    .diag-popup .diag-champ { display: block; border: 1px solid #d9dbdf; border-radius: 6px; padding: .3rem .6rem; color: #6f747d; }
+    .diag-popup .diag-champ + .diag-champ { margin-top: .35rem; }
+    .diag-popup .diag-accord { display: flex; gap: .6rem; align-items: flex-start; border: 2px solid #c99762; border-radius: 6px; padding: .45rem .6rem; }
+    .diag-popup .diag-coche { flex: none; width: 1.1rem; height: 1.1rem; border: 1.5px solid #535861; border-radius: 3px; background: #fff; box-sizing: border-box; }
+    .diag-popup .diag-valider { background: #c99762; color: #1f2329; border-radius: 6px; padding: .4rem; text-align: center; font-weight: 600; }
     .nav { display: flex; gap: .6rem; } .nav .btn-2 { width: auto; }
   </style>
   <h1>Quel manager êtes-vous ?</h1>
-  <p id="deja" hidden><a class="btn" id="voir-deja">Essai : voir ma dernière analyse</a></p>
   <form id="test">
     <div class="piste"><div id="barre"></div></div>
     <p class="num" id="num" aria-live="polite"></p>
@@ -23,22 +39,43 @@ import Essai from '../layouts/EssaiParcours.astro';
     <fieldset><legend id="question"></legend><div id="options"></div></fieldset>
     <div class="nav"><button type="button" class="btn btn-2" id="retour">Retour</button><button class="btn" id="suite" disabled>Continuer</button></div>
   </form>
-  <section id="fin" hidden>
-    <h2>Votre analyse est prête.</h2>
-    <p><strong>Essai :</strong> le formulaire et le mail 1 sont sautés ici. Dans le vrai parcours, ce bouton n'existe pas : le lien arrive par mail.</p>
-    <p><a class="btn" id="voir">Voir mon analyse</a></p>
-    <button type="button" class="btn btn-2" id="refaire">Refaire le test</button>
+  <section id="prete" hidden>
+    <h2>Votre analyse personnalisée est prête à vous être envoyée.</h2>
+    <button type="button" class="btn" id="rouvrir">Recevoir mon analyse</button>
+  </section>
+  <dialog id="diag-popup" class="diag-popup" aria-labelledby="diag-popup-titre">
+              <p id="diag-popup-titre" class="diag-popup-titre">Votre analyse est prête.</p>
+              <p>Sur la page suivante :</p>
+              <ol class="diag-etapes">
+                <li><strong>Indiquez votre prénom, votre nom et votre e-mail</strong>
+                  <div class="diag-apercu" aria-hidden="true"><span class="diag-champ">Marie Dupont</span><span class="diag-champ">vous@exemple.com</span></div></li>
+                <li><strong>Cochez la case si vous voulez aussi la suite</strong>
+                  <div class="diag-apercu diag-accord" aria-hidden="true"><span class="diag-coche"></span><span>J'accepte de recevoir des mails de M²P Coaching &amp; Développement : conseils et présentation des accompagnements. Désinscription en un clic à tout moment.</span></div></li>
+                <li><strong>Validez</strong>
+                  <div class="diag-apercu diag-valider" aria-hidden="true">Recevoir mon analyse</div></li>
+              </ol>
+              <button type="button" id="diag-link" class="btn">Continuer</button>
+            </dialog>
+  <section id="capture" hidden>
+    <h2 id="capture-titre" tabindex="-1">Recevez votre analyse personnalisée</h2>
+    <p>Elle arrive par e-mail. Cochez la case si vous voulez aussi mes conseils pour passer à l'action.</p>
+    <form id="formulaire">
+      <label class="champ">Prénom et nom *<input type="text" name="nom" autocomplete="name" required pattern=".*\S+\s+\S+.*" title="Indiquez votre prénom et votre nom" /></label>
+      <label class="champ">E-mail *<input type="email" name="email" autocomplete="email" required /></label>
+      <label><input type="checkbox" name="accord" /><span>J'accepte de recevoir des mails de M²P Coaching & Développement : conseils et présentation des accompagnements. Désinscription en un clic à tout moment.</span></label>
+      <button class="btn">Recevoir mon analyse</button>
+      <p class="essai">Essai : ce formulaire remplace celui de The Coach Pilot. Rien n'est envoyé ni enregistré.</p>
+    </form>
+  </section>
+  <section id="merci" hidden>
+    <h2 id="merci-titre" tabindex="-1"></h2>
+    <p>Votre analyse arrive dans votre boîte mail dans quelques minutes. Si vous ne la voyez pas, regardez dans les courriers indésirables ou les promotions.</p>
+    <p class="essai">Essai : ouvrez le mail 1 déjà reçu, dans ce navigateur, et cliquez sur « Lire mon analyse ».</p>
   </section>
 </Essai>
 <script>
-  import { QUESTIONS, QUESTION_13, DEPARTAGE, CLE, SLUGS } from '../data/analyse.js';
+  import { QUESTIONS, QUESTION_13, DEPARTAGE, CLE } from '../data/analyse.js';
   const $ = (id) => document.getElementById(id);
-  // Essai seulement : lien direct, avec le prénom de David.
-  const lien = (main) => `/mon-analyse#profil=${SLUGS[main]}&prenom=David`;
-  try {
-    const s = JSON.parse(localStorage.getItem(CLE) || 'null');
-    if (s && SLUGS[s.main]) { $('voir-deja').setAttribute('href', lien(s.main)); $('deja').hidden = false; }
-  } catch { /* rien d'enregistré */ }
   const melange = (t) => t.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const ordres = [...QUESTIONS, QUESTION_13].map(() => melange([0, 1, 2]));
   let i = 0, rep = [], depart = null;
@@ -69,9 +106,16 @@ import Essai from '../layouts/EssaiParcours.astro';
     if (i === 12 && egal.length > 1) { i = 13; return montrer(); }
     const main = egal.length > 1 ? depart : egal[0];
     try { localStorage.setItem(CLE, JSON.stringify({ r: rep.slice(0, 12), d: rep[12], main })); } catch { /* navigation privée : version générale */ }
-    $('voir').setAttribute('href', lien(main)); $('deja').hidden = true; $('test').hidden = true; $('fin').hidden = false;
+    $('test').hidden = true; $('prete').hidden = false; $('diag-popup').showModal();
   });
   $('retour').addEventListener('click', () => { i--; montrer(); });
-  $('refaire').addEventListener('click', () => location.reload());
+  $('rouvrir').addEventListener('click', () => $('diag-popup').showModal());
+  $('diag-link').addEventListener('click', () => { $('diag-popup').close(); $('prete').hidden = true; $('capture').hidden = false; $('capture-titre').focus(); });
+  $('formulaire').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const prenom = String(new FormData(e.target).get('nom')).trim().split(/\s+/)[0];
+    $('merci-titre').textContent = `C'est parti, ${prenom}.`;
+    $('capture').hidden = true; $('merci').hidden = false; $('merci-titre').focus();
+  });
   montrer();
 </script>
