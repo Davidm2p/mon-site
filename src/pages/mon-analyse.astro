@@ -54,7 +54,12 @@ import { RESERVATION } from '../data/analyse.js';
     .phrases-bloc { margin-top: 1.75rem; }
     #phrases { list-style: none; margin: 0; padding: 0; } #phrases li { border-left: 3px solid var(--ocre); padding: .15rem 0 .15rem 1rem; margin-top: .75rem; font-weight: 600; }
     .garder p:last-child { margin: 1rem 0 0; text-align: center; } .page .garder a { color: var(--anthracite); font-weight: 600; }
-    .inviter { margin-top: 1.5rem; } .inviter img { float: left; width: 96px; height: 96px; object-fit: cover; object-position: center 15%; border-radius: 50%; margin: 0 1.1rem .75rem 0; } .inviter .btn { clear: both; }
+    .suite { background: var(--encre); color: #fff; border-radius: 18px; padding: 2rem 1.75rem; margin-top: 2.5rem; }
+    .page .suite h2 { color: #fff; font-size: 1.6rem; margin: 0 0 1rem; }
+    .suite .btn { color: var(--encre); padding: 1.2rem 1rem; } .suite .btn:hover { background: #dbb083; color: var(--encre); }
+    .page .suite .note { margin: .9rem 0 0; font-size: .95rem; text-align: center; }
+    #back-to-top { display: none !important; }
+    .inviter { margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.25); padding-top: 1.5rem; } .inviter img { float: left; width: 96px; height: 96px; object-fit: cover; object-position: center 15%; border-radius: 50%; margin: 0 1.1rem .75rem 0; } .inviter .btn { clear: both; }
     .imprime { display: none; }
     @media print {
       @page { margin: 18mm; }
@@ -63,6 +68,7 @@ import { RESERVATION } from '../data/analyse.js';
       body > footer, #back-to-top { display: none !important; }
       .ecran { display: none !important; } .imprime { display: block; }
       .portrait { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 1.2rem 1.4rem; break-inside: avoid; }
+      .page .suite { background: none; color: inherit; padding: 0; } .page .suite h2 { color: inherit; font-size: 1.25rem; }
       .carte, .revers { border: 1px solid #bbb; } .carte, .revers, .ligne, .moment, .contraste, .phrases-bloc, #phrases li { break-inside: avoid; } .moment { border: 1px solid #ccc; } .contraste { -webkit-print-color-adjust: exact; print-color-adjust: exact; } h3 { break-after: avoid; } h2 { break-after: avoid; margin-top: 1.2rem; }
       .ligne { border-bottom: 1px solid #999; height: 3.2rem; margin-bottom: .8rem; font-weight: 600; }
     }
@@ -98,13 +104,17 @@ import { RESERVATION } from '../data/analyse.js';
     <section class="phrases-bloc"><h3>Trois phrases à garder sous la main</h3><ul id="phrases"></ul></section>
     <section class="carte"><h2>À essayer cette semaine</h2><p id="essai"></p>
       <p>Après, notez deux choses : ce qui s'est passé, et ce que vous vous étiez dit juste avant. La deuxième est souvent la plus intéressante.</p></section>
-    <h2 id="debut"></h2>
-    <p id="limite"></p>
-    <div class="ecran inviter">
-      <img src="/david.jpg" alt="David Delord" width="96" height="96" />
-      <p>Choisissez une situation qui compte pour vous en ce moment, et racontez-la-moi. On la regarde ensemble pendant 30 minutes, sans engagement.</p>
-      <a class="btn" href={RESERVATION} target="_blank" rel="noopener">Aller plus loin avec David</a>
-    </div>
+    <section class="suite">
+      <h2 id="debut"></h2>
+      <p id="limite"></p>
+      <p>Pour que ça change vraiment, il faut trouver ce qui déclenche ce réflexe chez vous, puis s'entraîner sur vos vraies situations, avec quelqu'un en face. C'est mon métier.</p>
+      <div class="ecran inviter">
+        <img src="/david.jpg" alt="David Delord" width="96" height="96" />
+        <p><strong>On commence par 30 minutes, gratuites et sans engagement.</strong> Vous me racontez une situation qui vous pèse en ce moment. On cherche ensemble ce qui bloque, et vous repartez avec une première piste.</p>
+        <a class="btn" href={RESERVATION} target="_blank" rel="noopener">Réserver mes 30 minutes avec David</a>
+        <p class="note">En visio ou par téléphone. Si un accompagnement n'a pas de sens pour vous, je vous le dis.</p>
+      </div>
+    </section>
     <div class="ecran garder"><p>Envie de garder votre analyse ?</p><button type="button" class="btn btn-2" id="pdf">Enregistrer mon analyse en PDF</button>
       <p id="lien-bloc"><a id="lien-mail">M'envoyer le lien de mon analyse</a>, pour la retrouver sur un autre appareil.</p></div>
     <div class="imprime">
@@ -173,10 +183,8 @@ import { RESERVATION } from '../data/analyse.js';
     $('ouvrir').textContent = a.ouvrir;
     $('energie').textContent = a.energie; $('energie').hidden = !a.energie;
     $('essai').textContent = a.essai;
-    $('debut').textContent = avec("ce n'est qu'un début");
-    $('limite').textContent = a.complet
-      ? "Vos réponses montrent comment vous faites. Elles ne disent pas pourquoi une phrase sort facilement avec une personne, et pas avec une autre. Elles ne connaissent pas non plus votre équipe, ni ce que vous voulez faire de ce rôle."
-      : "Ce portrait présente votre profil. Il ne connaît ni vos réponses, ni votre équipe, ni ce que vous voulez faire de ce rôle.";
+    $('debut').textContent = avec("ce test montre où ça bloque. Il ne le débloque pas.");
+    $('limite').textContent = `L'essai de la semaine va vous apprendre quelque chose. Mais un réflexe installé depuis des années ne change pas avec une phrase. Quand la pression remonte, il revient, et ${a.retour}.`;
     // Espaces insécables : pas de guillemet ni de point d'interrogation seul en début de ligne.
     const w = document.createTreeWalker($('analyse'), NodeFilter.SHOW_TEXT);
     while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1');

@@ -81,6 +81,8 @@ export const NET = [
   "C'est ce qui vous rend si efficace. C'est aussi comme ça qu'un dossier arrive sur votre bureau sans que personne vous l'ait demandé.",
   "C'est ce qui donne envie de vous parler. C'est aussi comme ça qu'on répond « on verra », alors que la réponse est non.",
 ];
+// Fin de page : quand la pression remonte, ce que le réflexe fait revenir.
+export const RETOUR = ['on dit oui', 'on reprend le dossier', 'on répond « on verra »'];
 export const ENERGIE = [
   "Vous avez répondu que dire votre désaccord vous demande de l'énergie. On est nombreux dans ce cas, moi le premier. J'ai longtemps été le bon soldat. J'ai obtenu les choses quand j'ai commencé à les demander.",
   "Vous avez répondu que confier un dossier vous demande de l'énergie. On est nombreux dans ce cas.",
@@ -149,7 +151,7 @@ export function construire({ r, d, main }) {
   const complet = Array.isArray(r) && r.length === QUESTIONS.length && r.every((x) => [0, 1, 2].includes(x));
   const energie = complet && [0, 1, 2].includes(d);
   const dd = energie ? d : main;
-  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, net: '', ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
+  const a = { profil: PROFILS[main], titre: T.titre, apporte: [T.apporte], definition: T.definition, d: T.d, revers: T.revers, net: '', retour: RETOUR[main], ouvrir: T.ouvrir, dosage: '', parts: [], moments: [], contraste: [], energie: '', essai: ESSAIS[dd], phrases: PHRASES[dd], complet };
   if (!complet) return a;
   const n = [0, 1, 2].map((p) => r.filter((x) => x === p).length);
   const ordre = [main, ...[0, 1, 2].filter((p) => p !== main).sort((x, y) => n[y] - n[x])];
