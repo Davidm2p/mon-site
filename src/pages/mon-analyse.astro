@@ -48,6 +48,7 @@ import { RESERVATION } from '../data/analyse.js';
     .page .contraste h2 { margin-top: 0; } .contraste p:first-child { font-size: 1.15rem; font-weight: 600; line-height: 1.5; } .contraste p:last-child { margin-bottom: 0; }
     .phrases-bloc { margin-top: 1.75rem; }
     #phrases { list-style: none; margin: 0; padding: 0; } #phrases li { border-left: 3px solid var(--ocre); padding: .15rem 0 .15rem 1rem; margin-top: .75rem; font-weight: 600; }
+    .garder p:last-child { margin: 1rem 0 0; text-align: center; } .page .garder a { color: var(--anthracite); font-weight: 600; }
     .inviter { margin-top: 1.5rem; } .inviter img { float: left; width: 96px; height: 96px; object-fit: cover; object-position: center 15%; border-radius: 50%; margin: 0 1.1rem .75rem 0; } .inviter .btn { clear: both; }
     .imprime { display: none; }
     @media print {
@@ -72,10 +73,8 @@ import { RESERVATION } from '../data/analyse.js';
       <div id="dosage-bloc"><p id="dosage"></p><ul id="parts"></ul></div>
     </header>
     <aside id="incomplet" class="carte ecran" hidden>
-      <h2>Il manque le plus intéressant : vos réponses</h2>
-      <p>Elles sont restées dans le navigateur où vous avez fait le test. Ce que vous lisez ici présente votre profil en général.</p>
-      <p>Pour lire votre analyse personnelle, ouvrez le lien du mail dans ce navigateur-là, ou refaites le test ici. Votre analyse s'affichera juste après, sans formulaire.</p>
-      <a class="btn" href="/test-3d">Refaire le test ici, en deux minutes</a>
+      <h2>Votre analyse complète</h2>
+      <p>Vous lisez ici la présentation de votre profil. Votre analyse complète, avec vos réponses, se trouve sur l'appareil où vous avez fait le test : ouvrez-y le lien du mail.</p>
     </aside>
     <h2>Ce que vous apportez</h2><div id="apporte"></div>
     <section id="moments-bloc"><h2>Vos réponses, relues ensemble</h2>
@@ -95,11 +94,13 @@ import { RESERVATION } from '../data/analyse.js';
       <p>Choisissez une situation qui compte pour vous en ce moment, et racontez-la-moi. On la regarde ensemble pendant 30 minutes, sans engagement.</p>
       <a class="btn" href={RESERVATION} target="_blank" rel="noopener">Aller plus loin avec David</a>
     </div>
-    <div class="ecran garder"><p>Envie de garder votre analyse ?</p><button type="button" class="btn btn-2" id="pdf">Enregistrer mon analyse en PDF</button></div>
+    <div class="ecran garder"><p>Envie de garder votre analyse ?</p><button type="button" class="btn btn-2" id="pdf">Enregistrer mon analyse en PDF</button>
+      <p id="lien-bloc"><a id="lien-mail">M'envoyer le lien de mon analyse</a>, pour la retrouver sur un autre appareil.</p></div>
     <div class="imprime">
       <h2>Mes notes</h2>
       <p class="ligne">Ce que j'ai essayé</p><p class="ligne">Ce qui s'est passé</p><p class="ligne">Ce que je veux regarder ensuite</p>
       <p>Venez avec vos notes, on part de là. Pour réserver 30 minutes : <a href={RESERVATION}>{RESERVATION}</a></p>
+      <p id="lien-pdf">Retrouver cette analyse en ligne : <a id="lien-perso"></a></p>
       <p>David Delord · Coach professionnel certifié · M²P Coaching & Développement</p>
     </div>
   </article>
@@ -108,11 +109,18 @@ import { RESERVATION } from '../data/analyse.js';
   </body>
 </html>
 <script>
-  import { construire, CLE, SLUGS } from '../data/analyse.js';
+  import { construire, encoder, decoder, CLE, SLUGS } from '../data/analyse.js';
   const $ = (id) => document.getElementById(id);
   // Le lien du mail porte le profil et le prénom après le #, qui n'est jamais envoyé au serveur.
   const lien = new URLSearchParams(location.hash.slice(1));
-  const main = SLUGS.indexOf(lien.get('profil') || '');
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
+  if (!s || !SLUGS[s.main]) s = null;
+  // Trois entrées : #a=code (lien personnel), #inscrit (page merci, même navigateur que le test), #profil=... (mail 1).
+  const perso = decoder(lien.get('a'));
+  if (perso) s = perso;
+  let main = SLUGS.indexOf(lien.get('profil') || '');
+  if (main < 0 && s && (perso || lien.has('inscrit'))) main = s.main;
   if (main < 0) location.replace('/test-3d');
   else {
     let prenom = (lien.get('prenom') || '').trim().slice(0, 40);
@@ -120,10 +128,8 @@ import { RESERVATION } from '../data/analyse.js';
     // Majuscule au prénom, quelle que soit la saisie : « david », « DAVID », « jean-pierre ».
     if (prenom === prenom.toLocaleUpperCase('fr')) prenom = prenom.toLocaleLowerCase('fr');
     prenom = prenom.replace(/(^|[\s'’-])(\p{L})/gu, (_, avant, lettre) => avant + lettre.toLocaleUpperCase('fr'));
-    let s = null;
-    try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
     // Les dernières réponses enregistrées sur cet appareil priment sur le profil du lien (test refait depuis le mail).
-    const a = construire(s && SLUGS[s.main] ? s : { main });
+    const a = construire(s || { main });
     const avec = (t) => (prenom ? `${prenom}, ${t}` : t[0].toUpperCase() + t.slice(1));
     $('profil').textContent = `Votre portrait de manager ${a.profil}`;
     $('titre').textContent = avec(a.titre);
@@ -136,8 +142,12 @@ import { RESERVATION } from '../data/analyse.js';
     }));
     const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
     $('incomplet').hidden = a.complet;
-    // Arrivé par le mail sans ses réponses : le test refait ici mènera droit à l'analyse (voir test-manager.js).
-    try { if (a.complet) sessionStorage.removeItem('m2p-retour'); else sessionStorage.setItem('m2p-retour', prenom || '1'); } catch { /* sans conséquence */ }
+    $('lien-bloc').hidden = $('lien-pdf').hidden = !a.complet;
+    if (a.complet) {
+      const url = `${location.origin}/mon-analyse#a=${encoder(s)}${prenom ? `&prenom=${encodeURIComponent(prenom)}` : ''}`;
+      Object.assign($('lien-perso'), { href: url, textContent: url });
+      $('lien-mail').href = `mailto:?subject=${encodeURIComponent('Mon analyse de manager')}&body=${encodeURIComponent(`Mon analyse : ${url}`)}`;
+    }
     $('apporte').replaceChildren(...a.apporte.map((t) => el('p', t)));
     $('moments-bloc').hidden = $('contraste-bloc').hidden = !a.complet;
     $('moments').replaceChildren(...a.moments.map((m) => {

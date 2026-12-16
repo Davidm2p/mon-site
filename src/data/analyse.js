@@ -75,6 +75,18 @@ export const ESSAIS = [
   "Préparez une phrase pour votre prochaine réponse difficile : « C'est non pour cette fois, et voilà pourquoi. » Dites-la tranquillement. Puis regardez ce que ça change.",
 ];
 
+// Code court (5 caractères) : les 12 réponses, la question 13 et le profil. Il rend l'analyse lisible sur tout appareil.
+export function encoder({ r, d, main }) {
+  return [...r, d, main].reduce((n, x) => n * 3 + x, 0).toString(36).padStart(5, '0');
+}
+export function decoder(code) {
+  if (!/^[0-9a-z]{5}$/.test(code || '')) return null;
+  let n = parseInt(code, 36);
+  if (n >= 3 ** 14) return null;
+  const x = Array.from({ length: 14 }, () => { const c = n % 3; n = (n - c) / 3; return c; }).reverse();
+  return { r: x.slice(0, 12), d: x[12], main: x[13] };
+}
+
 // Lecture croisée : les 12 situations regroupées en trois moments du rôle.
 export const MOMENTS = [
   { titre: 'Face à votre direction', court: 'devant votre direction', q: [0, 2, 9, 11], textes: [
