@@ -1,0 +1,70 @@
+---
+import Essai from '../layouts/EssaiParcours.astro';
+---
+<Essai titre="Essai · Quel manager êtes-vous ?">
+  <style is:global>
+    .piste { height: 6px; background: #DDD9D0; border-radius: 3px; overflow: hidden; margin: 1.5rem 0 .5rem; }
+    .piste div { height: 100%; width: 0; background: var(--ocre); transition: width .3s; }
+    .num { font-size: .85rem; font-weight: 600; }
+    .consigne { font-size: .95rem; font-style: italic; }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; min-width: 0; }
+    legend { padding: 0; font: 700 1.2rem/1.4 'Montserrat', sans-serif; margin-bottom: .75rem; }
+    label { display: flex; gap: .8rem; align-items: center; background: #fff; border: 2px solid #C8C3BA; border-radius: 12px; padding: .9rem 1rem; margin-bottom: .6rem; cursor: pointer; line-height: 1.4; }
+    label:has(:checked) { border-color: var(--ocre-h); background: #FDF0E0; }
+    input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: #8f6230; }
+    .nav { display: flex; gap: .6rem; } .nav .btn-2 { width: auto; }
+  </style>
+  <h1>Quel manager êtes-vous ?</h1>
+  <form id="test">
+    <div class="piste"><div id="barre"></div></div>
+    <p class="num" id="num" aria-live="polite"></p>
+    <p class="consigne" id="consigne"></p>
+    <fieldset><legend id="question"></legend><div id="options"></div></fieldset>
+    <div class="nav"><button type="button" class="btn btn-2" id="retour">Retour</button><button class="btn" id="suite" disabled>Continuer</button></div>
+  </form>
+  <section id="fin" hidden>
+    <h2>Votre analyse est prête.</h2>
+    <p>Elle vous attend dans votre boîte mail : ouvrez le mail 1 dans ce navigateur.</p>
+    <p><strong>Essai :</strong> l'étape du formulaire est sautée ici, pour ne pas vous inscrire dans le tunnel en ligne.</p>
+    <button type="button" class="btn btn-2" id="refaire">Refaire le test</button>
+  </section>
+</Essai>
+<script>
+  import { QUESTIONS, QUESTION_13, DEPARTAGE, CLE } from '../data/analyse.js';
+  const $ = (id) => document.getElementById(id);
+  const melange = (t) => t.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const ordres = [...QUESTIONS, QUESTION_13].map(() => melange([0, 1, 2]));
+  let i = 0, rep = [], depart = null;
+  const tete = () => { const n = [0, 1, 2].map((p) => rep.slice(0, 12).filter((x) => x === p).length); const m = Math.max(...n); return [0, 1, 2].filter((p) => n[p] === m); };
+  function montrer() {
+    const dep = i === 13;
+    const [q, o] = dep ? DEPARTAGE : i === 12 ? QUESTION_13 : QUESTIONS[i];
+    const ordre = dep ? tete() : ordres[i];
+    const choix = dep ? depart : rep[i];
+    $('num').textContent = dep ? 'Une dernière, pour affiner votre analyse' : `${i + 1} / 13`;
+    $('barre').style.width = `${Math.min(100, ((i + 1) / 13) * 100)}%`;
+    $('consigne').textContent = i < 12 ? "Pensez à la dernière fois que c'est arrivé. Qu'avez-vous fait en premier ?" : '';
+    $('question').textContent = q;
+    $('options').replaceChildren(...ordre.map((p) => {
+      const l = document.createElement('label'), c = document.createElement('input');
+      Object.assign(c, { type: 'radio', name: 'rep', value: String(p), checked: choix === p });
+      c.addEventListener('change', () => { if (dep) depart = p; else rep[i] = p; $('suite').disabled = false; });
+      l.append(c, o[p]);
+      return l;
+    }));
+    $('suite').disabled = choix === undefined || choix === null;
+    $('retour').hidden = i === 0;
+  }
+  $('test').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const egal = tete();
+    if (i < 12) { i++; if (i === 12) depart = null; return montrer(); }
+    if (i === 12 && egal.length > 1) { i = 13; return montrer(); }
+    const main = egal.length > 1 ? depart : egal[0];
+    try { localStorage.setItem(CLE, JSON.stringify({ r: rep.slice(0, 12), d: rep[12], main })); } catch { /* navigation privée : version générale */ }
+    $('test').hidden = true; $('fin').hidden = false;
+  });
+  $('retour').addEventListener('click', () => { i--; montrer(); });
+  $('refaire').addEventListener('click', () => location.reload());
+  montrer();
+</script>

@@ -9,7 +9,7 @@ export default defineConfig({
 	site: 'https://www.m2p-coaching.fr',
 	trailingSlash: 'never',
 	integrations: [mdx(), sitemap({
-		filter: (page) => !page.includes('/blog') && !page.includes('/guide-decision/merci') && !page.includes('/sante-privee') && !page.includes('/directeur-etablissement') && !page.includes('/particuliers') && !page.includes('/coaching-particuliers') && !page.includes('/professionnels') && !page.includes('/drh-') && !page.includes('/test-3d-cap'),
+		filter: (page) => !page.includes('/blog') && !page.includes('/guide-decision/merci') && !page.includes('/sante-privee') && !page.includes('/directeur-etablissement') && !page.includes('/particuliers') && !page.includes('/coaching-particuliers') && !page.includes('/professionnels') && !page.includes('/drh-') && !page.includes('/test-3d-cap') && !page.includes('/essai-test') && !page.includes('/mon-analyse'),
 	})],
 	redirects: {
 		'/particuliers': '/transition-professionnelle',
