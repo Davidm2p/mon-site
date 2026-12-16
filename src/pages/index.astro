@@ -249,12 +249,6 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
       .diag-popup .diag-etapes li { counter-increment: etape; position: relative; padding-left: 2.4rem; margin: 0; }
       .diag-popup .diag-etapes li + li { margin-top: .9rem; }
       .diag-popup .diag-etapes li::before { content: counter(etape); position: absolute; left: 0; top: -.15rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #535861; color: #fff; font-size: .85rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
-      .diag-popup .diag-apercu { margin-top: .4rem; font-size: .8rem; pointer-events: none; }
-      .diag-popup .diag-champ { display: block; border: 1px solid #d9dbdf; border-radius: 6px; padding: .3rem .6rem; color: #6f747d; }
-      .diag-popup .diag-champ + .diag-champ { margin-top: .35rem; }
-      .diag-popup .diag-accord { display: flex; gap: .6rem; align-items: flex-start; border: 2px solid #c99762; border-radius: 6px; padding: .45rem .6rem; }
-      .diag-popup .diag-coche { flex: none; width: 1.1rem; height: 1.1rem; border: 1.5px solid #535861; border-radius: 3px; background: #fff; box-sizing: border-box; }
-      .diag-popup .diag-valider { background: #c99762; color: #1f2329; border-radius: 6px; padding: .4rem; text-align: center; font-weight: 600; }
     </style>
   </head>
   <body>
@@ -331,14 +325,14 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
       <section class="diagnostic" id="test-3d">
         <div class="container">
           <p class="eyebrow-ocre">Le test M²P</p>
-          <h2 class="diag-h2">Quel manager êtes-vous ?<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">13 questions, deux minutes.</span></h2>
+          <h2 class="diag-h2">Quel manager êtes-vous ?<br/><span style="font-size:.95rem; font-weight:500; color:var(--sage);">12 questions, deux minutes.</span></h2>
           <div class="diag-wrap">
             <div class="diag-progress-row">
               <div class="diag-track"><div id="diag-bar"></div></div>
               <p id="diag-num" class="diag-step"></p>
             </div>
             <p id="diag-question" class="diag-question"></p>
-            <p id="diag-consigne" class="diag-consigne">Pensez à la dernière fois que c'est arrivé. Qu'avez-vous fait en premier ?</p>
+            <p id="diag-consigne" class="diag-consigne">Choisissez ce que vous faites vraiment, pas ce qu'il faudrait faire.</p>
             <div id="diag-options" class="diag-options"></div>
             <div class="diag-nav" id="diag-nav">
               <button id="diag-back" class="btn-retour" onclick="diagBack()" style="display:none">Retour</button>
@@ -352,12 +346,9 @@ const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier. Vous sav
               <p id="diag-popup-titre" class="diag-popup-titre">Votre analyse est prête.</p>
               <p>Sur la page suivante :</p>
               <ol class="diag-etapes">
-                <li><strong>Indiquez votre prénom, votre nom et votre e-mail</strong>
-                  <div class="diag-apercu" aria-hidden="true"><span class="diag-champ">Marie Dupont</span><span class="diag-champ">vous@exemple.com</span></div></li>
-                <li><strong>Cochez la case si vous voulez aussi la suite</strong>
-                  <div class="diag-apercu diag-accord" aria-hidden="true"><span class="diag-coche"></span><span>J'accepte de recevoir des mails de M²P Coaching &amp; Développement : conseils et présentation des accompagnements. Désinscription en un clic à tout moment.</span></div></li>
-                <li><strong>Validez</strong>
-                  <div class="diag-apercu diag-valider" aria-hidden="true">Recevoir mon analyse</div></li>
+                <li>Indiquez votre prénom, votre nom et votre e-mail.</li>
+                <li>Cochez la case si vous voulez aussi recevoir par mail mes conseils et la présentation de mes accompagnements.</li>
+                <li>Validez : votre analyse est prête.</li>
               </ol>
               <a id="diag-link" href="https://portail.m2p-coaching.fr/analyse-defendre" class="btn-ocre btn-block">Continuer</a>
             </dialog>

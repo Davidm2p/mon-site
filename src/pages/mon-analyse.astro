@@ -37,6 +37,8 @@ import { RESERVATION } from '../data/analyse.js';
     #parts .regarde { grid-column: 2; font-size: .9rem; margin-top: -.45rem; } #parts li:first-child .nom { font-weight: 700; }
     .revers { background: #fff; border-top: 4px solid var(--ocre); border-radius: 14px; padding: 1.5rem; margin-top: 2.25rem; }
     .page .revers h2 { margin-top: 0; } .page #d { font: 700 1.9rem/1.2 'Montserrat', sans-serif; color: var(--encre); margin: 0 0 .5rem; } .page .revers p:last-child, .page #revers:has(~ #passage[hidden]) { margin-bottom: 0; }
+    .page .citee { border-left: 3px solid var(--the); padding-left: 1rem; font-style: italic; }
+    #autres-bloc { border-top: 1px solid #d9dbdf; margin-top: 1.25rem; padding-top: 1.25rem; }
     .barre { display: block; height: .8rem; border-radius: 50px; background: rgba(255,255,255,.6); overflow: hidden; }
     .barre i { display: block; height: 100%; border-radius: 50px; background: #5f7b68; }
     #parts li:first-child .barre i { background: var(--ocre-h); }
@@ -87,16 +89,17 @@ import { RESERVATION } from '../data/analyse.js';
     </header>
     <aside id="incomplet" class="carte ecran" hidden>
       <h2>Votre analyse complète</h2>
-      <p>Vous lisez ici la présentation de votre profil. Votre analyse complète, avec vos réponses, se trouve sur l'appareil où vous avez fait le test : ouvrez-y le lien du mail.</p>
+      <p id="incomplet-texte">Vous lisez ici la présentation de votre profil. Votre analyse complète, avec vos réponses, se trouve sur l'appareil où vous avez fait le test : ouvrez-y le lien du mail.</p>
     </aside>
     <h2>Ce que vous apportez</h2><div id="apporte"></div>
-    <section class="revers"><h2>Le revers de votre force</h2>
-      <p>Toute force a un revers. Le vôtre a un nom, et il se repère.</p>
-      <p id="d"></p><p id="revers"></p><p id="net"></p>
+    <section class="revers"><h2 id="revers-titre"></h2>
+      <p id="revers-intro"></p>
+      <p id="d"></p><p id="reponse" class="citee"></p><p id="revers"></p><p id="net"></p>
+      <div id="autres-bloc"><h3>Un autre point à regarder</h3><p>Il n'est pas lié à votre profil, et vos réponses le montrent.</p><div id="autres"></div></div>
       <p id="passage">Ce n'est pas écrit d'avance. Regardons d'abord comment vous faites, d'après vos réponses.</p>
     </section>
     <section id="moments-bloc"><h2>Vos réponses, relues ensemble</h2>
-      <p>J'ai regroupé les 12 situations en trois moments de votre rôle. Vous n'y répondez pas forcément de la même façon.</p>
+      <p>J'ai regroupé neuf situations en trois moments de votre rôle. Vous n'y répondez pas forcément de la même façon.</p>
       <div id="moments"></div>
     </section>
     <section id="contraste-bloc" class="contraste"><h2>Ce qui ressort</h2><div id="contraste"></div></section>
@@ -106,14 +109,14 @@ import { RESERVATION } from '../data/analyse.js';
     <section class="carte"><h2>À essayer cette semaine</h2><p id="essai"></p>
       <p>Après, notez deux choses : ce qui s'est passé, et ce que vous vous étiez dit juste avant. La deuxième est souvent la plus intéressante.</p></section>
     <section class="suite">
-      <div class="ecran enjeu">
+      <div id="enjeu-bloc" class="ecran enjeu">
         <h2>Dans un an, si rien ne bouge</h2>
         <div id="enjeu"></div>
         <p>Ce n'est pas une prédiction. C'est un scénario que j'ai vu revenir, à chaque place que j'ai occupée autour de la vôtre.</p>
       </div>
       <h2 id="debut"></h2>
       <p id="limite"></p>
-      <p>Pour que ça change vraiment, il faut trouver ce qui déclenche ce réflexe chez vous, puis s'entraîner sur vos vraies situations, avec quelqu'un en face. C'est mon métier.</p>
+      <p id="change">Pour que ça change vraiment, il faut trouver ce qui déclenche ce réflexe chez vous, puis s'entraîner sur vos vraies situations, avec quelqu'un en face. C'est mon métier.</p>
       <div class="ecran inviter">
         <img src="/david.jpg" alt="David Delord" width="96" height="96" />
         <p><strong>On commence par 30 minutes, gratuites et sans engagement.</strong> Vous me racontez une situation qui vous pèse en ce moment. On cherche ensemble ce qui bloque, et vous repartez avec une première piste.</p>
@@ -143,6 +146,8 @@ import { RESERVATION } from '../data/analyse.js';
   let s = null;
   try { s = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch { /* version générale */ }
   if (!s || !SLUGS[s.main]) s = null;
+  // Réponses de l'ancien test (12 situations) : les questions ont changé, on ne garde que le profil.
+  else if (s.r?.length !== 9) s = { main: s.main, ancien: true };
   // Trois entrées : #a=code (lien personnel), #inscrit (page merci, même navigateur que le test), #profil=... (mail 1).
   const perso = decoder(lien.get('a'));
   if (perso) s = perso;
@@ -161,15 +166,21 @@ import { RESERVATION } from '../data/analyse.js';
     $('vous').textContent = avec('vous êtes un manager'); $('profil').textContent = a.profil;
     $('titre').textContent = `${a.titre[0].toUpperCase()}${a.titre.slice(1)}.`;
     const el = (tag, texte, classe) => Object.assign(document.createElement(tag), { textContent: texte, className: classe || '' });
-    $('definition').textContent = a.definition; $('d').textContent = a.d; $('revers').textContent = a.revers; $('net').textContent = a.net; $('net').hidden = !a.net; $('passage').hidden = !a.complet;
+    $('definition').textContent = a.definition; $('d').textContent = a.d; $('revers').textContent = a.revers; $('revers-titre').textContent = a.reversTitre; $('revers-intro').textContent = a.reversIntro;
+    $('reponse').textContent = a.reponse; $('reponse').hidden = !a.reponse; $('autres-bloc').hidden = !a.autres.length;
+    $('autres').replaceChildren(...a.autres.map((x) => { const p = el('p', ''); p.append(el('strong', `${x.d}. `), x.texte); return p; })); $('net').textContent = a.net; $('net').hidden = !a.net; $('passage').hidden = !a.complet || a.passe;
     $('dosage').textContent = a.dosage; $('dosage-bloc').hidden = !a.dosage;
     $('parts').replaceChildren(...a.parts.map((p) => {
       const li = document.createElement('li'), b = document.createElement('span'), r = document.createElement('i');
-      b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponse${p.n > 1 ? 's' : ''} sur 12`);
-      r.style.width = `${(p.n / 12) * 100}%`; b.append(r); li.append(el('span', p.nom, 'nom'), b, el('span', p.regarde, 'regarde'));
+      b.className = 'barre'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${p.n} réponse${p.n > 1 ? 's' : ''} sur 9`);
+      r.style.width = `${(p.n / 9) * 100}%`; b.append(r); li.append(el('span', p.nom, 'nom'), b, el('span', p.regarde, 'regarde'));
       return li;
     }));
     $('incomplet').hidden = a.complet;
+    if (s?.ancien) {
+      const refaire = Object.assign(document.createElement('a'), { href: '/test-3d', textContent: 'Refaire le test' });
+      $('incomplet-texte').replaceChildren("Le test a changé depuis votre passage, et ses questions sont plus précises. Vous lisez ici la présentation de votre profil. Pour une analyse à partir de vos réponses : ", refaire, '.');
+    }
     $('lien-bloc').hidden = $('lien-pdf').hidden = !a.complet;
     if (a.complet) {
       const url = `${location.origin}/mon-analyse#a=${encoder(s)}${prenom ? `&prenom=${encodeURIComponent(prenom)}` : ''}`;
@@ -190,8 +201,13 @@ import { RESERVATION } from '../data/analyse.js';
     $('energie').textContent = a.energie; $('energie').hidden = !a.energie;
     $('essai').textContent = a.essai;
     $('enjeu').replaceChildren(...a.enjeu.map((t) => el('p', t)));
-    $('debut').textContent = avec("ce test montre où ça bloque. Il ne le débloque pas.");
-    $('limite').textContent = `L'essai de la semaine va vous apprendre quelque chose. Mais un réflexe installé depuis des années ne change pas avec une phrase. Quand la pression remonte, il revient, et ${a.retour}.`;
+    $('enjeu-bloc').hidden = !a.enjeu.length;
+    $('debut').textContent = avec(a.bloque ? 'ce test montre où ça bloque. Il ne le débloque pas.' : 'dans ces situations, rien ne vous bloque vraiment.');
+    if (a.bloque) $('limite').textContent = `L'essai de la semaine va vous apprendre quelque chose. Mais un réflexe installé depuis des années ne change pas avec une phrase. Quand la pression remonte, il revient, et ${a.retour}.`;
+    else {
+      $('limite').textContent = "C'est une bonne nouvelle. Mais douze questions ne disent pas tout : elles ne connaissent ni votre équipe, ni votre direction, ni le moment que vous traversez.";
+      $('change').textContent = "Il y a peut-être une situation à laquelle vous avez pensé en répondant, et que le test n'a pas posée. C'est souvent par celle-là qu'on avance.";
+    }
     // Espaces insécables : pas de guillemet ni de point d'interrogation seul en début de ligne.
     const w = document.createTreeWalker($('analyse'), NodeFilter.SHOW_TEXT);
     while (w.nextNode()) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(/« /g, '«\u00a0').replace(/ ([»?!:;])/g, '\u00a0$1');
