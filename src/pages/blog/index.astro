@@ -13,9 +13,10 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		{posts.length === 0 && <meta name="robots" content="noindex" />}
 		<style>
 			main {
 				width: 960px;

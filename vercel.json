@@ -15,6 +15,31 @@
       "source": "/prise-de-poste",
       "destination": "/managers",
       "permanent": true
+    },
+    {
+      "source": "/particuliers",
+      "destination": "/transition-professionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/coaching-particuliers",
+      "destination": "/transition-professionnelle",
+      "permanent": true
+    },
+    {
+      "source": "/professionnels",
+      "destination": "/organisations",
+      "permanent": true
+    },
+    {
+      "source": "/drh-hospitalisation-privee",
+      "destination": "/organisations",
+      "permanent": true
+    },
+    {
+      "source": "/drh-pme",
+      "destination": "/organisations",
+      "permanent": true
     }
   ]
 }
