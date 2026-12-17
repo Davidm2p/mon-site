@@ -151,7 +151,9 @@ import { RESERVATION } from '../data/analyse.js';
   // Trois entrées : #a=code (lien personnel), #inscrit (page merci, même navigateur que le test), #profil=... (mail 1).
   const perso = decoder(lien.get('a'));
   if (perso) s = perso;
-  let main = SLUGS.indexOf(lien.get('profil') || '');
+  // « pilier » : ancien nom du profil Porteur, encore présent dans les mails déjà envoyés.
+  const profil = lien.get('profil') || '';
+  let main = SLUGS.indexOf(profil === 'pilier' ? 'porteur' : profil);
   if (main < 0 && s && (perso || lien.has('inscrit'))) main = s.main;
   if (main < 0) location.replace('/test-3d');
   else {

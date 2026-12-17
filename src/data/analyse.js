@@ -1,10 +1,10 @@
 // Test « Quel manager êtes-vous ? » : questions et textes de l'analyse. Version 4 (17 décembre 2026).
-// Ordre fixe partout : 0 = Pilier, 1 = Bâtisseur, 2 = Fédérateur. Les 3 D suivent le même ordre : 0 = Défendre, 1 = Déléguer, 2 = Déplaire.
+// Ordre fixe partout : 0 = Porteur, 1 = Bâtisseur, 2 = Fédérateur. Les 3 D suivent le même ordre : 0 = Défendre, 1 = Déléguer, 2 = Déplaire.
 // 9 situations donnent le profil. 3 questions vérifient si un D bloque : 0 = passe, 1 = entre les deux, 2 = bloque.
 export const CLE = 'm2p-analyse';
 export const RESERVATION = 'https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching';
-export const PROFILS = ['Pilier', 'Bâtisseur', 'Fédérateur'];
-export const SLUGS = ['pilier', 'batisseur', 'federateur'];
+export const PROFILS = ['Porteur', 'Bâtisseur', 'Fédérateur'];
+export const SLUGS = ['porteur', 'batisseur', 'federateur'];
 
 export const QUESTIONS = [
   ["Votre direction augmente l'objectif de votre équipe. C'est définitif. À quoi consacrez-vous votre première heure ?", ["À présenter l'objectif et les échéances à l'équipe.", "À préparer le plan de travail.", "À faire le point sur la charge de chacun."]],
@@ -44,11 +44,11 @@ export const TEXTES = [
   {
     titre: 'on peut compter sur vous',
     regarde: 'les engagements et le cadre',
-    definition: "Le Pilier tient les engagements et le cadre. Quand une décision est prise ou une règle posée, il s'y tient, devant sa direction comme devant son équipe.",
+    definition: "Le Porteur tient les engagements et le cadre. Quand une décision est prise ou une règle posée, il s'y tient, devant sa direction comme devant son équipe.",
     apporte: "Quand vous dites oui, on sait que ce sera fait. Pour votre organisation, vous êtes quelqu'un de fiable. Pour votre équipe, vous êtes un repère : elle sait ce qu'on attend d'elle.",
     d: 'Défendre',
     revers: "À force de porter les décisions des autres, on finit parfois par ne plus porter les siennes. Dire à sa direction « là, mon équipe ne pourra pas » devient difficile.",
-    second: "Vous avez aussi un côté Pilier : vous tenez ce que vous annoncez.",
+    second: "Vous avez aussi un côté Porteur : vous tenez ce que vous annoncez.",
     ouvrir: "On compte déjà sur vous pour tenir. On peut aussi compter sur vous pour dire ce que vous voyez du terrain. Un « oui, et voici ce qu'il nous faut » garde toute la valeur de votre parole. Il donne en plus à votre direction une information qu'elle n'a pas.",
     atouts: ["", "Quand on a donné sa parole, on a envie de garder le dossier près de soi. Le confier avec une date claire, c'est une autre façon de la tenir.", "Vous avez un atout : votre parole est fiable. Un non clair de votre part, on peut aussi s'appuyer dessus."],
   },
@@ -106,7 +106,7 @@ export const PASSE = [
   "Vous prenez soin du lien, et vous dites les choses quand il faut les dire. Votre équipe sait que votre écoute n'empêche pas un non.",
 ];
 export const ENTRE = [
-  "Ce n'est pas encore un oui, et pas encore un non. C'est parfois utile. C'est aussi là que la force du Pilier peut se retourner : à force de porter les décisions des autres, on porte un peu moins les siennes.",
+  "Ce n'est pas encore un oui, et pas encore un non. C'est parfois utile. C'est aussi là que la force du Porteur peut se retourner : à force de porter les décisions des autres, on porte un peu moins les siennes.",
   "Vous confiez, et vous gardez la main sur la fin. C'est parfois utile. C'est aussi là que la force du Bâtisseur peut se retourner : celui qui sait tout faire finit souvent par tout refaire.",
   "Vous le dites, et vous vous laissez un peu de temps. C'est parfois utile. C'est aussi là que la force du Fédérateur peut se retourner : à force de protéger le lien, on retarde ce qui pourrait déplaire.",
 ];
