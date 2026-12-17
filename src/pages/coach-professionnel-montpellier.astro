@@ -1,0 +1,357 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const SITE_TITLE = "Coach professionnel à Montpellier pour managers | M²P";
+const SITE_DESCRIPTION = "Coach professionnel certifié à Montpellier, j'accompagne les managers qui savent quoi faire et bloquent au moment d'agir. Présentiel ou visio, dès 590 €.";
+const FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le tarif d'un coach professionnel à Montpellier ?", "acceptedAnswer": {"@type": "Answer", "text": "Il n'existe pas de tarif officiel : chaque coach fixe le sien. Chez moi, l'accompagnement se règle au forfait : 590 € TTC pour un mois, 1 400 € pour quatre mois, 2 100 € pour six mois. Vous connaissez le prix avant de commencer."}}, {"@type": "Question", "name": "Comment trouver un bon coach professionnel ?", "acceptedAnswer": {"@type": "Answer", "text": "Demandez-lui s'il est certifié, s'il est supervisé, et ce que votre employeur saura de vos échanges. Puis parlez-lui de votre situation pendant trente minutes. Si vous ne vous sentez pas à l'aise, cherchez quelqu'un d'autre. C'est vrai pour moi aussi."}}, {"@type": "Question", "name": "Mon employeur peut-il payer mon coaching ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. On pose alors les objectifs à trois, avec vous et votre entreprise, et on fait un bilan à trois à la fin. Entre les deux, ce que vous me dites en séance reste entre nous. Si vous voulez le proposer à votre direction, je vous aide à préparer votre demande."}}, {"@type": "Question", "name": "Quelle différence entre un coach et un thérapeute ?", "acceptedAnswer": {"@type": "Answer", "text": "Un thérapeute soigne. Un coach professionnel travaille avec vous sur une situation de travail précise et sur ce que vous allez y faire. Si ce que vous traversez relève du soin, je vous le dis et je vous oriente vers un professionnel de santé."}}, {"@type": "Question", "name": "Les séances se font-elles à Montpellier ou en visio ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux sont possibles : en présentiel à Montpellier et en Occitanie, ou en visio partout en France. Vous pouvez aussi alterner."}}]};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <script type="application/ld+json" set:html={JSON.stringify(FAQ)} />
+  </head>
+  <body>
+    <Header />
+    <main>
+
+      <section class="part-hero">
+        <div class="part-hero-inner">
+          <p class="part-surtitre">David Delord · Coach professionnel certifié</p>
+          <h1>Coach professionnel à Montpellier, pour les managers qui veulent passer un cap</h1>
+          <p class="part-intro">Vous êtes manager depuis plusieurs années. Vous avez suivi les formations, vous connaissez la théorie. Et au moment de défendre une idée, de confier un dossier ou de dire non, quelque chose vous arrête. Je vous accompagne là-dessus, à Montpellier, en Occitanie ou en visio.</p>
+          <a href="https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching" target="_blank" rel="noopener" class="part-cta-hero">Réserver un échange de 30 minutes</a>
+        </div>
+      </section>
+
+      <section class="part-blanc">
+        <div class="part-container">
+          <h2 class="part-section-h2">Vous cherchez un coach professionnel à Montpellier ?</h2>
+          <div class="cm-texte">
+            <p>Je suis David Delord. J'accompagne des managers en poste, en individuel, pendant un, quatre ou six mois. On se voit en moyenne deux fois par mois, pendant 45 à 60 minutes. Les formules commencent à 590 € TTC, et le premier échange de 30 minutes est gratuit.</p>
+            <p>Je travaille avec des managers qui ont de l'expérience et qui veulent avancer, et avec les RH et les dirigeants qui veulent les aider à le faire.</p>
+            <p>Je ne suis pas le bon interlocuteur si vous cherchez un coach sportif, une thérapie ou un bilan de compétences. Si vous pensez plutôt à changer de poste ou de métier, regardez la page <a href="/transition-professionnelle">Transition professionnelle</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-cadre">
+        <div class="part-container">
+          <h2 class="part-section-h2">Vous connaissez peut-être un de ces moments.</h2>
+          <div class="part-cadre-grid">
+            <div class="part-cadre-item"><h3>Défendre</h3><p>En réunion de direction, vous avez une idée. Vous vous dites que ce n'est pas le moment. Dix minutes plus tard, un collègue la propose, et tout le monde la trouve bonne.</p></div>
+            <div class="part-cadre-item"><h3>Déléguer</h3><p>Vous avez confié le dossier lundi. Mercredi, vous jetez un œil. Vendredi soir, c'est vous qui le terminez.</p></div>
+            <div class="part-cadre-item"><h3>Déplaire</h3><p>Vous devez recadrer un collaborateur. Vous repoussez à la semaine prochaine, parce que l'ambiance est bonne et que vous n'avez pas envie de l'abîmer.</p></div>
+          </div>
+          <div class="cm-texte cm-apres">
+            <p>Vous savez ce qu'il faudrait faire. Je pense qu'une formation de plus n'y changera pas grand-chose. Ce qui vous arrête, c'est souvent une règle apprise bien avant ce poste, du genre « ne fais pas de vagues ». J'appelle ça un réglage caché. On le cherche ensemble, et vous essayez autre chose sur une situation réelle. <a href="/managers">Voir comment on travaille</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-blanc">
+        <div class="part-container">
+          <h2 class="part-section-h2">Comment choisir un coach professionnel ?</h2>
+          <p class="part-section-intro">Le métier de coach n'est pas réglementé : tout le monde peut se dire coach. Voici ce que je vérifierais à votre place, et ma réponse à chaque fois.</p>
+          <div class="part-cadre-grid">
+            <div class="part-cadre-item cm-fond"><h3>Est-il certifié ?</h3><p>Oui. Je suis coach professionnel certifié depuis 2026, après 22 ans d'expérience en recrutement et développement RH.</p></div>
+            <div class="part-cadre-item cm-fond"><h3>Quelqu'un regarde-t-il son travail ?</h3><p>Oui. Un superviseur extérieur analyse régulièrement ma pratique, et je suis engagé sur une charte éthique.</p></div>
+            <div class="part-cadre-item cm-fond"><h3>Qui saura ce que vous dites ?</h3><p>Personne. Si votre entreprise paie, elle connaît les objectifs, jamais le contenu des séances.</p></div>
+            <div class="part-cadre-item cm-fond"><h3>Va-t-il vous dire quoi faire ?</h3><p>Non. Je ne vous apporte pas de solutions toutes faites. Je pose le cadre et les questions. Les décisions restent les vôtres.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-cadre">
+        <div class="part-container">
+          <h2 class="part-section-h2">D'où je vous parle.</h2>
+          <div class="cm-texte">
+            <p>Avant d'être coach, j'ai été recruteur, puis responsable d'un centre de profit. J'ai aussi passé 12 ans dans le dialogue social. J'ai donc vu le travail de manager depuis la direction, depuis l'équipe, et depuis la chaise du manager.</p>
+            <p>J'ai aussi mis longtemps à comprendre une chose toute simple : j'ai obtenu les choses quand j'ai commencé à les demander. <a href="/about">Lire mon parcours</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-forfaits">
+        <div class="part-container">
+          <h2>Trois formules, et leurs tarifs.</h2>
+          <div class="part-grid">
+            <div class="part-forfait"><p class="part-forfait-nom">Échéance</p><p class="part-forfait-sous">1 mois · 590 € TTC</p><p class="part-forfait-cible">Vous avez une date en tête : un entretien annuel, un recadrage, une décision à défendre. On la prépare.</p></div>
+            <div class="part-forfait"><p class="part-forfait-nom">Déclic</p><p class="part-forfait-sous">4 mois · 1 400 € TTC</p><p class="part-forfait-cible">Une situation bloque et revient. On cherche ce qui bloque, et vous essayez d'agir autrement.</p></div>
+            <div class="part-forfait"><p class="part-forfait-nom">Ancrage</p><p class="part-forfait-sous">6 mois · 2 100 € TTC</p><p class="part-forfait-cible">On travaille sur tout votre rôle, côté direction et côté équipe, pour que les changements tiennent.</p></div>
+          </div>
+          <p class="part-modalites">Déclic et Ancrage peuvent aussi se régler à 400 € par mois, soit 1 600 € et 2 400 € au total. <a href="/accompagnements">Voir le détail des formules</a> · Vous êtes RH ou dirigeant ? <a href="/organisations">Voir les conditions entreprise</a></p>
+        </div>
+      </section>
+
+      <section class="part-cadre">
+        <div class="part-container">
+          <h2 class="part-section-h2">Ce qu'en disent deux managers accompagnées.</h2>
+          <p class="part-section-intro">Avis publiés sur Google.</p>
+          <div class="part-duo cm-avis">
+            <div class="part-duo-item">
+              <p style="color:#C99763;letter-spacing:.15em;margin:0 0 .6rem" aria-label="5 étoiles sur 5">★★★★★</p>
+              <p style="font-style:italic">« J'ai été coachée par David à un moment où je me sentais totalement dépassée par ma charge de travail. Son accompagnement m'a permis de retrouver du sens grâce à un regard extérieur, une prise de recul et un recentrage sur ce qui est important auprès des équipes. Je ressors de cet accompagnement en sachant mieux qui je suis en tant que manager et ce que je suis en capacité de faire pour développer mes compétences au bénéfice des équipes. Je le recommande à mes collègues et amis qui souhaitent retrouver sens et connaissances de soi en tant que professionnel. Merci David »</p>
+              <p class="part-duo-pour" style="margin-top:1rem">Laurence, manager · avis Google, novembre 2026</p>
+            </div>
+            <div class="part-duo-item part-duo-item--sage">
+              <p style="color:#C99763;letter-spacing:.15em;margin:0 0 .6rem" aria-label="5 étoiles sur 5">★★★★★</p>
+              <p style="font-style:italic">« J'ai fait appel à David sur une problématique managériale à laquelle j'ai été confrontée il y a quelques semaines.<br><br>David a été particulièrement à l'écoute et adaptatif car je pense qu'il ne s'attendait pas à la tonalité de cet échange et à l'impact émotionnel et la discussion.<br>Ses questions m'ont permis :<br>- de prendre du recul, de mettre des mots sur des non-dits,<br>- de m'écouter et refuser certains conseils pour faire à mon idée selon mes convictions ou mon instinct, quitte à me tromper<br>- d'identifier mes nouvelles limites personnelles indispensables dans l'écosystème professionnel du manager.<br><br>Je retiens un point important : être manager ce n'est pas s'oublier et faire passer systématiquement son équipe avant soi.<br>Je n'ai pas utilisé le panel des compétences de David mais en 1h de coaching on avance déjà et surtout je le recommande à des managers qui ont à répondre à des problématiques concrètes, un peu en mode « étude de cas ». »</p>
+              <p class="part-duo-pour" style="margin-top:1rem">Stéphanie, manager · avis Google, novembre 2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-blanc">
+        <div class="part-container">
+          <h2 class="part-section-h2">Où se passent les séances ?</h2>
+          <div class="cm-texte">
+            <p>En présentiel, à Montpellier et en Occitanie. On fixe le lieu ensemble lors du premier échange. En visio, partout en France, si votre agenda ou la distance rend le déplacement compliqué.</p>
+          </div>
+          <h2 class="part-section-h2 cm-h2-faq">Questions fréquentes</h2>
+          <div class="cm-faqs">
+            <details class="cm-faq"><summary>Quel est le tarif d'un coach professionnel à Montpellier ?</summary><p>Il n'existe pas de tarif officiel : chaque coach fixe le sien. Chez moi, l'accompagnement se règle au forfait : 590 € TTC pour un mois, 1 400 € pour quatre mois, 2 100 € pour six mois. Vous connaissez le prix avant de commencer.</p></details>
+            <details class="cm-faq"><summary>Comment trouver un bon coach professionnel ?</summary><p>Demandez-lui s'il est certifié, s'il est supervisé, et ce que votre employeur saura de vos échanges. Puis parlez-lui de votre situation pendant trente minutes. Si vous ne vous sentez pas à l'aise, cherchez quelqu'un d'autre. C'est vrai pour moi aussi.</p></details>
+            <details class="cm-faq"><summary>Mon employeur peut-il payer mon coaching ?</summary><p>Oui. On pose alors les objectifs à trois, avec vous et votre entreprise, et on fait un bilan à trois à la fin. Entre les deux, ce que vous me dites en séance reste entre nous. Si vous voulez le proposer à votre direction, je vous aide à préparer votre demande.</p></details>
+            <details class="cm-faq"><summary>Quelle différence entre un coach et un thérapeute ?</summary><p>Un thérapeute soigne. Un coach professionnel travaille avec vous sur une situation de travail précise et sur ce que vous allez y faire. Si ce que vous traversez relève du soin, je vous le dis et je vous oriente vers un professionnel de santé.</p></details>
+            <details class="cm-faq"><summary>Les séances se font-elles à Montpellier ou en visio ?</summary><p>Les deux sont possibles : en présentiel à Montpellier et en Occitanie, ou en visio partout en France. Vous pouvez aussi alterner.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-contact">
+        <div class="part-container">
+          <h2>On en parle 30 minutes ?</h2>
+          <p>Vous me racontez votre situation. On regarde ensemble si je peux vous aider, et si vous avez envie de travailler avec moi.</p>
+          <a href="https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching" target="_blank" rel="noopener" class="part-cta">Réserver un échange de 30 minutes</a>
+        </div>
+      </section>
+
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+
+  /* NAV SWITCH */
+  .nav-switch {
+    background: #C99763;
+    padding: 0.85rem 2rem;
+    text-align: center;
+  }
+  .nav-switch p {
+    font-size: 0.88rem;
+    color: #fff;
+    margin: 0;
+  }
+  .nav-switch a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .nav-switch a:hover {
+    opacity: 0.85;
+  }
+
+  /* HERO */
+  .part-hero {
+    background: #535861;
+    color: #F4F1EA;
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+  }
+  .part-hero-inner { max-width: 800px; margin: 0 auto; }
+  .part-surtitre {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: #C99763;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .part-hero h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    color: #F4F1EA;
+  }
+  .part-intro {
+    font-size: 1.05rem;
+    color: #A8B8A2;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .part-cta-hero {
+    display: inline-block;
+    background: #C99763;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .part-cta-hero:hover { background: #a07d45; color: #fff; }
+
+  /* PARCOURS */
+  .part-parcours { background: #F4F1EA; padding: 5rem 2rem; }
+  .part-container { max-width: 1100px; margin: 0 auto; }
+  .part-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: #C99763;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+  .part-etapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+  .part-etape { text-align: center; }
+  .part-etape-num {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #C99763;
+    opacity: 0.4;
+    font-family: Georgia, serif;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .part-etape h3 { font-size: 1.1rem; font-weight: 700; color: #535861; margin-bottom: 0.5rem; }
+  .part-etape p { font-size: 0.92rem; color: #4a4f4b; line-height: 1.6; margin: 0; }
+
+  /* FORFAITS */
+  .part-forfaits { background: #fff; padding: 5rem 2rem; }
+  .part-forfaits h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    color: #535861;
+    margin-bottom: 2.5rem;
+  }
+  .part-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .part-forfait {
+    background: #F4F1EA;
+    border: 1px solid #e8e3d8;
+    border-top: 3px solid #C99763;
+    padding: 2rem 1.75rem;
+    border-radius: 2px;
+  }
+  .part-forfait--mid { border-top-color: #535861; }
+  .part-forfait-nom { font-size: 1.1rem; font-weight: 700; color: #535861; margin-bottom: 0.4rem; }
+  .part-forfait-sous { font-size: 0.88rem; color: #7F9B88; margin-bottom: 1.25rem; font-style: italic; }
+  .part-forfait-prix { font-size: 1.75rem; font-weight: 700; color: #C99763; margin-bottom: 0.3rem; }
+  .part-forfait-detail { font-size: 0.82rem; color: #7F9B88; margin: 0; }
+  .part-modalites { font-size: 0.82rem; color: #7F9B88; line-height: 1.6; }
+  .part-lien-m2p { color: #535861; margin: 1.25rem 0 0.5rem; }
+
+  /* CADRE */
+  .part-cadre { background: #F4F1EA; padding: 5rem 2rem; }
+  .part-cadre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+  .part-cadre-item {
+    background: #fff;
+    border-left: 3px solid #C99763;
+    padding: 1.75rem;
+  }
+  .part-cadre-item h3 { font-size: 1rem; font-weight: 700; color: #535861; margin-bottom: 0.6rem; }
+  .part-cadre-item p { font-size: 0.9rem; color: #4a4f4b; line-height: 1.65; margin: 0; }
+
+  /* CONTACT */
+  .part-contact {
+    background: #7F9B88;
+    color: #fff;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .part-contact .part-label { color: #F4F1EA; opacity: 0.7; }
+  .part-contact h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .part-contact p { font-size: 1rem; color: #dde8e0; margin-bottom: 2rem; line-height: 1.7; }
+  .part-cta {
+    display: inline-block;
+    background: #C99763;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .part-cta:hover { background: #a07d45; color: #fff; }
+
+  /* RESPONSIVE MOBILE */
+  @media (max-width: 768px) {
+    .part-hero { padding: 3.5rem 1.25rem 3rem; }
+    .part-intro { font-size: 0.95rem; }
+    .part-cta-hero { display: block; width: 100%; text-align: center; }
+    .part-parcours { padding: 3rem 1.25rem; }
+    .part-etapes { grid-template-columns: 1fr; gap: 1.5rem; }
+    .part-etape { text-align: left; }
+    .part-etape-num { font-size: 2rem; }
+    .part-forfaits { padding: 3rem 1.25rem; }
+    .part-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .part-forfait { padding: 1.5rem 1.25rem; }
+    .part-forfait-prix { font-size: 1.5rem; }
+    .part-cadre { padding: 3rem 1.25rem; }
+    .part-cadre-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .part-cadre-item { padding: 1.25rem; }
+    .part-contact { padding: 3rem 1.25rem; }
+    .part-cta { display: block; width: 100%; text-align: center; }
+    .nav-switch { padding: 0.85rem 1.25rem; }
+  }
+
+  .part-hero h1, .part-contact h2 { font-family: 'Montserrat', sans-serif; }
+  .part-section-h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 700; color: #535861; line-height: 1.3; margin: 0 0 1rem; max-width: 760px; }
+  .part-section-intro { font-size: 1rem; color: #4a4f4b; line-height: 1.7; max-width: 700px; margin: 0 0 2.5rem; }
+  .part-blanc { background: #fff; padding: 5rem 2rem; }
+  .part-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .part-duo-item { background: #F4F1EA; border-top: 3px solid #C99763; padding: 2rem 1.75rem; }
+  .part-duo-item--sage { border-top-color: #7F9B88; }
+  .part-duo-item h3 { font-size: 1.15rem; font-weight: 700; color: #535861; margin: 0 0 .75rem; }
+  .part-duo-item p { font-size: .95rem; color: #4a4f4b; line-height: 1.7; margin: 0; }
+  .part-parcours .part-section-h2 { margin-bottom: 2.5rem; }
+  .part-forfait-cible { font-size: .88rem; color: #4a4f4b; line-height: 1.6; margin: 0 0 1rem; }
+  .part-note-financement { font-size: .92rem; color: #535861; line-height: 1.65; background: #F4F1EA; border-left: 3px solid #7F9B88; padding: 1rem 1.25rem; margin-top: 1.5rem; }
+  .part-cta:focus-visible, .part-cta-hero:focus-visible, .nav-switch a:focus-visible { outline: 3px solid #F4F1EA; outline-offset: 3px; }
+  @media (max-width: 768px) { .part-blanc { padding: 3rem 1.25rem; } .part-duo { grid-template-columns: 1fr; } }
+
+  /* AJOUT 29/09/2026 */
+  .part-lien-suite a { color: #b07d45; font-weight: 600; text-decoration: underline; }
+
+  /* PAGE COACH MONTPELLIER */
+  .cm-texte { max-width: 760px; }
+  .cm-texte p { font-size: 1rem; color: #4a4f4b; line-height: 1.75; margin: 0 0 1rem; }
+  .cm-texte a, .part-modalites a { color: #b07d45; font-weight: 600; text-decoration: underline; }
+  .cm-apres { margin-top: 2.5rem; }
+  .part-cadre .part-section-h2 { margin-bottom: 1.75rem; }
+  .cm-fond { background: #F4F1EA; }
+  .cm-avis .part-duo-item { background: #fff; }
+  .cm-h2-faq { margin-top: 4rem; }
+  .cm-faqs { max-width: 820px; }
+  .cm-faq { border-bottom: 1px solid #e0dacd; padding: 1.1rem 0; }
+  .cm-faq summary { cursor: pointer; font-weight: 700; color: #535861; font-size: 1rem; line-height: 1.5; }
+  .cm-faq p { font-size: .95rem; color: #4a4f4b; line-height: 1.7; margin: .75rem 0 0; }
+  .cm-faq summary:focus-visible { outline: 3px solid #C99763; outline-offset: 3px; }
+</style>
