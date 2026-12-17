@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /guide-decision/merci
+Disallow: /guides/
 
 Sitemap: https://www.m2p-coaching.fr/sitemap-index.xml

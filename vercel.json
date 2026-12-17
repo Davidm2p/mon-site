@@ -40,6 +40,16 @@
       "source": "/drh-pme",
       "destination": "/organisations",
       "permanent": true
+    },
+    {
+      "source": "/guide-decision",
+      "destination": "https://portail.m2p-coaching.fr/guide-3-questions",
+      "permanent": false
+    },
+    {
+      "source": "/guide-cout-immobilisme.pdf",
+      "destination": "https://portail.m2p-coaching.fr/guide-immobilisme",
+      "permanent": false
     }
   ]
 }
