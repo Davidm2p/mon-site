@@ -1,0 +1,55 @@
+---
+// Bandeau de consentement : la balise Google Ads ne se charge qu'après un « Accepter ». Choix gardé 6 mois.
+---
+<script is:inline>
+(function () {
+  var CLE = 'm2p-cookies', ID = 'AW-18428382539', MOIS6 = 182 * 864e5;
+  window.dataLayer = window.dataLayer || [];
+  function lire() {
+    try { var c = JSON.parse(localStorage.getItem(CLE)); return c && Date.now() - c.t < MOIS6 ? c.ok : null; } catch (e) { return null; }
+  }
+  function charger() {
+    if (window.gtag) return;
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ID);
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function effacer() {
+    ['_gcl_au', '_gcl_aw', '_gcl_gs'].forEach(function (n) {
+      ['', '; domain=.m2p-coaching.fr'].forEach(function (d) { document.cookie = n + '=; Max-Age=0; path=/' + d; });
+    });
+  }
+  function choisir(ok) {
+    var avant = !!window.gtag;
+    try { localStorage.setItem(CLE, JSON.stringify({ ok: ok, t: Date.now() })); } catch (e) { /* navigation privée */ }
+    var b = document.getElementById('bandeau-cookies'); if (b) b.remove();
+    if (ok) charger(); else { effacer(); if (avant) location.reload(); }
+  }
+  function ouvrir() {
+    if (document.getElementById('bandeau-cookies')) return;
+    var b = document.createElement('div');
+    b.id = 'bandeau-cookies'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Choix des cookies');
+    b.innerHTML = '<p>Avec votre accord, j\'utilise un cookie Google pour savoir si mes annonces sont utiles. Rien d\'autre. <a href="/cookies">En savoir plus</a></p><div><button type="button" data-ok="0">Refuser</button><button type="button" data-ok="1">Accepter</button></div>';
+    b.addEventListener('click', function (e) { var k = e.target.getAttribute('data-ok'); if (k) choisir(k === '1'); });
+    document.body.appendChild(b);
+  }
+  var choix = lire();
+  if (choix) charger();
+  document.addEventListener('DOMContentLoaded', function () { if (choix === null) ouvrir(); });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-gerer-cookies]')) { e.preventDefault(); ouvrir(); }
+  });
+})();
+</script>
+<style is:global>
+  #bandeau-cookies { position: fixed; left: 1rem; bottom: 1rem; z-index: 9999; width: 400px; max-width: calc(100vw - 2rem); box-sizing: border-box; background: #fff; color: #535861; border-top: 4px solid #C99763; padding: 1.1rem 1.25rem; box-shadow: 0 8px 32px rgba(50,54,61,.25); font-family: 'Inter', sans-serif; }
+  #bandeau-cookies p { font-size: .88rem; line-height: 1.55; margin: 0 0 .9rem; }
+  #bandeau-cookies a { color: #8f6230; }
+  #bandeau-cookies div { display: flex; gap: .75rem; }
+  #bandeau-cookies button { flex: 1; font: inherit; font-size: .9rem; font-weight: 600; padding: .65rem 1rem; border: 2px solid #535861; border-radius: .5rem; background: #fff; color: #535861; cursor: pointer; }
+  #bandeau-cookies button:hover { background: #F4F1EA; }
+  @media print { #bandeau-cookies { display: none; } }
+</style>

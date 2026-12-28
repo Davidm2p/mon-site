@@ -18,7 +18,7 @@ export default defineConfig({
 		'/drh-hospitalisation-privee': '/organisations',
 		// Pages santé en stand-by depuis le 3 novembre 2026 (fichiers dans stand-by/), redirection temporaire
 		'/sante-privee': { status: 302, destination: '/organisations' },
-		'/directeur-etablissement': { status: 302, destination: '/prise-de-poste' },
+		'/directeur-etablissement': { status: 302, destination: '/managers' },
 		'/drh-pme': '/organisations',
 	},
 	fonts: [

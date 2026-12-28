@@ -198,7 +198,14 @@ const SITE_DESCRIPTION = "Défendre, déléguer, déplaire : débloquez vos 3 D 
       /* LE SAS */
       .sas { background: var(--blanc); padding: 5rem 1.5rem; }
       .sas-h2 { font-size: 1.7rem; color: var(--anthracite); font-weight: 700; line-height: 1.25; margin-bottom: 1rem; max-width: 720px; }
-      .sas-intro { font-size: 1rem; color: #4a4f4b; line-height: 1.7; max-width: 680px; margin-bottom: 3rem; }
+      .sas-intro { font-size: 1rem; color: #4a4f4b; line-height: 1.7; max-width: 680px; margin-bottom: 1.5rem; }
+      .sas-mantra { font-family: 'Montserrat', sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--anthracite); border-left: 3px solid var(--ocre); padding-left: 1.25rem; line-height: 1.5; margin: 0 0 3rem; }
+      .formules-intro { text-align: center; color: #4a4f4b; margin: 0 0 2.5rem; }
+      .formules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; max-width: 960px; margin: 0 auto; }
+      .formule { background: var(--blanc); border-top: 4px solid var(--ocre); padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+      .formule-douleur { font-style: italic; color: #343a36; line-height: 1.55; margin: 0 0 1.25rem; }
+      .formule h3 { font-size: 1.1rem; color: var(--anthracite); margin: auto 0 .4rem; }
+      .formule-sous { font-size: .88rem; color: #5f7a68; margin: 0; }
       .sas-frise { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; counter-reset: sas; }
       .sas-etape { position: relative; padding: 0 0 2rem 3.25rem; counter-increment: sas; }
       .sas-etape::before { content: counter(sas); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ocre); color: var(--blanc); font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; }
@@ -260,7 +267,7 @@ const SITE_DESCRIPTION = "Défendre, déléguer, déplaire : débloquez vos 3 D 
         <div class="hero-inner">
           <div class="hero-texte">
             <p class="surtitre">Coach professionnel certifié à Montpellier · Pour les managers installés</p>
-            <h1>Ce qui vous bloque était là bien avant votre prise de poste. Défendre, déléguer, déplaire : débloquez vos 3 D et libérez le plaisir de manager.</h1>
+            <h1>Ce qui vous bloque était là bien avant votre prise de poste. Défendre, déléguer, déplaire : débloquez vos 3 D et libérez le plaisir de manager.</h1>
             <p class="sous-titre">Vous aimez votre métier, et vous savez le faire. Mais au moment d'agir, un réglage caché bloque un ou plusieurs de vos 3 D. Ensemble, on le trouve. Vous le changez.</p>
             <a href="https://thecoachpilot.com/book/david-delord/echange-decouverte-30-min-m-p-coaching" target="_blank" rel="noopener" class="btn-ocre" style="display:block; margin:0 auto; width:fit-content;">
               Réserver un échange de 30 minutes
@@ -300,6 +307,7 @@ const SITE_DESCRIPTION = "Défendre, déléguer, déplaire : débloquez vos 3 D 
         <div class="container">
           <h2 class="sas-h2">Ce n'est pas vous. C'est un réglage caché.</h2>
           <p class="sas-intro">Vous savez faire. Vous appuyez sur le bouton, et rien ne se passe. Le réglage a été installé bien avant votre prise de poste, et aucune formation ne le mentionne. Ensemble, on le trouve. Vous le changez. Et vos 3 D répondent enfin.</p>
+          <p class="sas-mantra">C'est lourd, il y a une raison, et ça se débloque.</p>
           <ol class="sas-frise">
             <li class="sas-etape">
               <h3>La carte des non-dits</h3>
@@ -395,6 +403,32 @@ const SITE_DESCRIPTION = "Défendre, déléguer, déplaire : débloquez vos 3 D 
               <p>Vous constatez par les faits que ça tient. Et vous avancez par vous-même.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- FORMULES -->
+      <section class="portes">
+        <div class="container">
+          <h2 class="portes-h2" style="margin-bottom:.75rem">Je sais faire, et pourtant ça bloque.</h2>
+          <p class="formules-intro">Trois accompagnements, selon ce que vous vivez.</p>
+          <div class="formules-grid">
+            <div class="formule">
+              <p class="formule-douleur">« C'est jeudi. Je sais quoi dire, et j'ai peur de ne pas le dire. »</p>
+              <h3>Préparer le jour J</h3>
+              <p class="formule-sous">Un D, à une date précise · 1 mois</p>
+            </div>
+            <div class="formule">
+              <p class="formule-douleur">« Je sais que je dois dire non à Paul. Je dis encore oui. »</p>
+              <h3>Débloquer une situation</h3>
+              <p class="formule-sous">Un D, qui bloque à chaque fois · 4 mois</p>
+            </div>
+            <div class="formule">
+              <p class="formule-douleur">« Je me tais en réunion, je refais le travail, je dis oui à tout. Je n'aime plus mon métier. »</p>
+              <h3>Manager avec plaisir</h3>
+              <p class="formule-sous">Les 3 D, face à la direction et à l'équipe · 6 mois</p>
+            </div>
+          </div>
+          <p class="portes-autre"><a href="/accompagnements">Voir le détail des trois accompagnements</a></p>
         </div>
       </section>
 

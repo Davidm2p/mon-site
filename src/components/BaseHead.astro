@@ -2,6 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import Consentement from './Consentement.astro';
 import type { ImageMetadata } from 'astro';
 import { Font } from 'astro:assets';
 interface Props {
@@ -14,24 +15,13 @@ const cheminPropre = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonicalURL = new URL(cheminPropre, Astro.site);
 const { title, description } = Astro.props;
 ---
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18428382539"></script>
-<script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18428382539');
-</script>
+<!-- Google Ads : chargé seulement après accord (voir Consentement.astro) -->
+<Consentement />
 <!-- Conversion Google Ads : contact -->
 <script is:inline>
   var CONVERSION_CONTACT = 'AW-18428382539/5BNiCK2iiYAdEMuaq9NE';
-  window.dataLayer = window.dataLayer || [];
-  function conversionM2P() {
-    window.dataLayer.push(arguments);
-  }
   function envoyerConversion() {
-    conversionM2P('event', 'conversion', {'send_to': CONVERSION_CONTACT});
+    if (window.gtag) window.gtag('event', 'conversion', {'send_to': CONVERSION_CONTACT});
   }
 
   // Inscription au guide : la page merci s'affiche
@@ -76,21 +66,21 @@ const { title, description } = Astro.props;
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content="/logo.png" />
+<meta property="og:image" content="https://www.m2p-coaching.fr/logo.png" />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content="/logo.png" />
+<meta property="twitter:image" content="https://www.m2p-coaching.fr/logo.png" />
 <!-- Schema.org ProfessionalService -->
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://www.m2p-coaching.fr/#entreprise",
   "name": "M²P Coaching & Développement",
-  "description": "Coaching de leadership pour les managers installés : débloquer leurs 3 D (défendre, déléguer, déplaire) et libérer le plaisir de manager. Pour les managers et les organisations qui veulent les voir passer un cap. Coach professionnel certifié, 22 ans de recrutement. Montpellier, visio France entière.",
+  "description": "Coaching de leadership pour les managers installés : débloquer leurs 3 D (défendre, déléguer, déplaire) et libérer le plaisir de manager. Pour les managers et les organisations qui veulent les voir passer un cap. Coach professionnel certifié, 22 ans d'expérience en recrutement et développement RH. Montpellier, visio France entière.",
   "url": "https://www.m2p-coaching.fr",
   "logo": "https://www.m2p-coaching.fr/logo.png",
   "image": "https://www.m2p-coaching.fr/david.jpg",
@@ -125,10 +115,10 @@ const { title, description } = Astro.props;
   },
   "knowsAbout": [
     "coaching de leadership",
-    "coaching de prise de poste",
-    "coaching de nouveau manager",
-    "promotion interne",
-    "intégration des managers",
+    "coaching de managers",
+    "défendre ses idées face à sa direction",
+    "déléguer",
+    "savoir dire non et recadrer",
     "coaching professionnel",
     "recrutement et développement RH"
   ]

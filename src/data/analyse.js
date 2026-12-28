@@ -60,7 +60,7 @@ export const TEXTES = [
     d: 'Déléguer',
     revers: "Celui qui sait tout faire finit souvent par tout faire. Confier un dossier à un collaborateur, sans le reprendre en cours de route, devient difficile.",
     second: "Vous avez aussi un côté Bâtisseur : vous mettez volontiers la main à la pâte.",
-    ouvrir: "On compte déjà sur vous pour bien faire. Vous pouvez aussi faire grandir. Ce que vous savez, quelqu'un dans votre équipe a peut-être envie de l'apprendre. Et un dossier confié, c'est du temps retrouvé pour ce que vous êtes seul à pouvoir faire.",
+    ouvrir: "On compte déjà sur vous pour bien faire. Vous pouvez aussi faire grandir. Ce que vous savez, quelqu'un dans votre équipe a peut-être envie de l'apprendre. Et un dossier confié, c'est du temps pour ce que vous êtes seul à pouvoir faire.",
     atouts: ["Vous avez un atout : vous connaissez le terrain, et vos arguments sont concrets.", "Quand on fait bien quelque chose, c'est normal d'avoir envie de le garder. Le confier, c'est aussi une belle façon de transmettre ce que vous savez.", "Vous avez un atout : vous connaissez le travail. Vos remarques partent du concret, et ça aide à les entendre."],
   },
   {
@@ -112,7 +112,7 @@ export const ENTRE = [
 ];
 export const OUVRIR_PASSE = [
   "On compte sur vous pour tenir, et vous gardez votre voix. Cette façon de faire peut se transmettre. Qui, dans votre équipe, gagnerait à vous voir préparer un désaccord avec votre direction ?",
-  "Vous confiez déjà. Vous pouvez aller un cran plus loin : confier aussi la décision, pas seulement le dossier. Le temps retrouvé est pour ce que vous êtes seul à pouvoir faire.",
+  "Vous confiez déjà. Vous pouvez aller un cran plus loin : confier aussi la décision, pas seulement le dossier. Le temps gagné est pour ce que vous êtes seul à pouvoir faire.",
   "Votre équipe vous fait confiance, et vous savez lui dire non. Vous pouvez vous en servir plus largement : porter la voix de votre équipe plus haut, ou aider deux services à se parler franchement.",
 ];
 export const ESSAIS = [

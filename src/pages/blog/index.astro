@@ -91,6 +91,7 @@ const posts = (await getCollection('blog')).sort(
 		<Header />
 		<main>
 			<section>
+				{posts.length === 0 && <p>Aucun article pour l'instant. En attendant : <a href="/outils-gratuits">un test et deux guides gratuits</a>.</p>}
 				<ul>
 					{
 						posts.map((post) => (
